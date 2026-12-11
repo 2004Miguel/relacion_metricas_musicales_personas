@@ -12,9 +12,11 @@
 - Decisión sobre incluirlos y consentimiento de acudiente: [completar con el grupo y el profesor].
 
 ## Enlaces de Spotify sospechosos
-- G03-P__ y G03-P__ parecen listas generadas por Spotify.
-- Decisión: [completar].
-
+- Seis enlaces corresponden a listas propias de Spotify (código `37i9dQZ`): G03-P10, P12, P20, P21, P27 y P30.
+- G03-P20 y G03-P27 tienen exactamente la misma lista (mismo ID), por lo que probablemente no es una lista personal.
+- Se mantienen en la base y quedan anotados en la bitácora.
+- Decisión sobre incluirlos o no en el análisis musical: [completar con el grupo].
+- Nueve personas no dieron enlace y declararon sus canciones: G03-P03, P04, P05, P14, P15, P16, P17, P25 y P31.
 ## Ingreso y nivel de inglés
 - "Prefiero no responder" se codificó como NA.
 - `ingreso_smmlv`: 5 NA (16 %). `nivel_ingles`: 4 NA (13 %). No se imputan; los análisis con estas variables usan casos completos.
