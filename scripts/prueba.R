@@ -6,9 +6,9 @@ library(tibble)
 library(httr2)
 library(writexl)
 
-ruta <- here::here("datos", "canciones_encuestados_spotify_completo.xlsx")
+ruta <- here::here("datos", "canciones_encuestados_spotify_completo2.xlsx")
 canciones <- read_excel(
-  here::here("datos", "canciones_encuestados_spotify_completo.xlsx")
+  here::here("datos", "canciones_encuestados_spotify_completo2.xlsx")
 )
 canciones_por_persona <- canciones |>
   count(cod_persona, name = "cantidad_canciones", sort = TRUE)

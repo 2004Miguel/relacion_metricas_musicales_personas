@@ -12,9 +12,9 @@ CLIENT_ID     <- "e4ff19a13ed249e18e951b00d7b5ecb9"
 CLIENT_SECRET <- "9db274e6bf3b4f7ab4e28a3ef30038f1"
 
 # Rutas dentro de datos/
-ruta_encuesta <- here::here("datos", "respuestas_encuesta_musical.xlsx")
-ruta_excel    <- here::here("datos", "canciones_encuestados_spotify.xlsx")
-ruta_salida   <- here::here("datos", "canciones_encuestados_spotify_completo.xlsx")
+ruta_encuesta <- here::here("datos", "respuestas_encuestas_musical2.xlsx")
+ruta_excel    <- here::here("datos", "canciones_encuestados_spotify2.xlsx")
+ruta_salida   <- here::here("datos", "canciones_encuestados_spotify_completo2.xlsx")
 
 # 2. Leer respuestas manuales (Canción 1 a Canción 30) y pasar a formato largo
 manuales_raw <- read_excel(ruta_encuesta, sheet = "Respuestas de formulario 1") |>

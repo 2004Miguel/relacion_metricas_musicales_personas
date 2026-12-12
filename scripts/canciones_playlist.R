@@ -17,7 +17,7 @@ CLIENT_SECRET <- "9db274e6bf3b4f7ab4e28a3ef30038f1"
 REDIRECT_URI  <- "http://127.0.0.1:1410/callback"
 
 # 2. Leer todos los encuestados y extraer el playlist_id cuando exista enlace
-ruta_excel <- here::here("datos", "respuestas_encuesta_musical.xlsx")
+ruta_excel <- here::here("datos", "respuestas_encuestas_musical2.xlsx")
 
 encuesta <- read_excel(
   ruta_excel,
@@ -193,5 +193,5 @@ write_xlsx(
     canciones = resultado_final,
     auditoria = tabla_auditoria
   ),
-  path = here::here("datos", "canciones_encuestados_spotify.xlsx")
+  path = here::here("datos", "canciones_encuestados_spotify2.xlsx")
 )
