@@ -18,6 +18,7 @@ print(canciones_por_persona, n = Inf)
 # 2. Total de personas únicas con canciones registradas
 n_distinct(canciones$cod_persona)
 
+
 canciones <- read_excel(ruta, sheet = "canciones") |>
   mutate(posición = row_number(), .by = cod_persona)
 
