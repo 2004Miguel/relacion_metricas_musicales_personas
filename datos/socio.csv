@@ -1,32 +1,32 @@
 codigo,edad,sexo,estrato,zona,municipio,nivel_educativo,nivel_educativo_padres,ocupacion,ingreso_smmlv,unal,dias_actividad_fisica,horas_estudio_trabajo_sem,horas_musica_dia,nivel_ingles,cuenta_spotify,menor18
-G03-P01,15,Hombre,4,Urbana,Medellín,Secundaria,Posgrado,Estudia,NA,No,5,45,1-3,Intermedio,Premium,TRUE
-G03-P02,57,Hombre,4,Urbana,Bucaramanga,Posgrado,Secundaria,Empleado,NA,No,6,50,Menos de 1,Intermedio,Premium,FALSE
-G03-P03,41,Mujer,1,Urbana,bello,Secundaria,Primaria,Hogar,1-2,No,0,0,Más de 3,NA,No usa,FALSE
-G03-P04,46,Hombre,1,Urbana,Bello ( Antioquia ),Secundaria,Secundaria,Empleado,1-2,No,0,42,Menos de 1,NA,No usa,FALSE
-G03-P05,24,Hombre,2,Urbana,Floridablanca,Pregrado,Técnico/Tecnólogo,Desempleado,1-2,No,6,10,Menos de 1,Intermedio,No usa,FALSE
-G03-P06,18,Hombre,2,Urbana,Medellín,Pregrado,Técnico/Tecnólogo,Estudia,1-2,Sí,5,20,Más de 3,Intermedio,Premium,FALSE
-G03-P07,18,Hombre,3,Urbana,Sabanalarga,Pregrado,Técnico/Tecnólogo,Estudia,2-4,No,4,6,1-3,Básico,Premium,FALSE
-G03-P08,16,Hombre,5,Urbana,Medellín,Secundaria,Posgrado,Estudia,Más de 6,No,4,5,1-3,Avanzado,Premium,TRUE
-G03-P09,16,Hombre,4,Urbana,Norte de Santander,Secundaria,Posgrado,Estudia,Más de 6,No,5,35,1-3,Avanzado,Premium,TRUE
-G03-P10,28,Hombre,6,Urbana,Envigado,Posgrado,Posgrado,Independiente,Más de 6,No,3,50,Más de 3,Avanzado,Premium,FALSE
-G03-P11,18,Mujer,5,Urbana,envigado,Pregrado,Posgrado,Estudia,NA,Sí,4,10,Más de 3,Intermedio,Gratuita,FALSE
-G03-P12,30,Hombre,4,Urbana,Medellín,Técnico/Tecnólogo,Técnico/Tecnólogo,Empleado,2-4,No,5,8,Más de 3,Intermedio,Gratuita,FALSE
-G03-P13,22,Mujer,3,Urbana,Pamplona,Pregrado,Pregrado,Independiente,2-4,No,4,4,Más de 3,Avanzado,Premium,FALSE
-G03-P14,8,Mujer,1,Urbana,Bello,Primaria,Secundaria,Estudia,1-2,No,1,40,1-3,NA,No usa,TRUE
-G03-P15,23,Hombre,1,Urbana,Medellín,Secundaria,Secundaria,Empleado,1-2,No,5,20,Más de 3,Básico,No usa,FALSE
-G03-P16,32,Mujer,4,Urbana,Bucaramanga,Posgrado,Pregrado,Pensionado,Más de 6,No,3,48,Más de 3,Intermedio,No usa,FALSE
-G03-P17,23,Hombre,2,Urbana,Medellín,Técnico/Tecnólogo,Secundaria,Estudia,1-2,No,6,45,Más de 3,Intermedio,No usa,FALSE
-G03-P18,34,Hombre,3,Urbana,Giron,Posgrado,Secundaria,Empleado,2-4,No,0,10,Menos de 1,Intermedio,Gratuita,FALSE
-G03-P19,54,Mujer,3,Urbana,Pamplona,Posgrado,Pregrado,Empleado,Más de 6,No,3,8,1-3,Básico,Gratuita,FALSE
-G03-P20,16,Mujer,1,Rural,Sincé,Secundaria,Primaria,Empleado,1-2,No,0,0,Menos de 1,NA,Gratuita,TRUE
-G03-P21,20,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Técnico/Tecnólogo,Empleado,2-4,No,5,12,Más de 3,Avanzado,Premium,FALSE
-G03-P22,22,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Pregrado,Empleado,1-2,No,1,9,Menos de 1,Avanzado,Gratuita,FALSE
-G03-P23,17,Hombre,3,Urbana,Medellin,Técnico/Tecnólogo,Posgrado,Estudia,Más de 6,Sí,0,20,Más de 3,Básico,Premium,TRUE
-G03-P24,36,Mujer,4,Urbana,Bogotá,Posgrado,Posgrado,Empleado,2-4,No,6,9,1-3,Avanzado,Premium,FALSE
-G03-P25,50,Mujer,4,Urbana,Medellín,Posgrado,Secundaria,Empleado,Más de 6,No,3,40,Menos de 1,Intermedio,No usa,FALSE
-G03-P26,18,Hombre,3,Urbana,Itagüí,Pregrado,Posgrado,Estudia,Más de 6,Sí,4,6,1-3,Intermedio,Premium,FALSE
-G03-P27,23,Mujer,2,Rural,Barbosa,Pregrado,Técnico/Tecnólogo,Empleado,Menos de 1,No,2,16,Menos de 1,Avanzado,Premium,FALSE
-G03-P28,19,Mujer,2,Urbana,Medellín,Pregrado,Secundaria,Estudia,Menos de 1,No,2,20,1-3,Intermedio,Premium,FALSE
-G03-P29,15,Hombre,1,Urbana,Sincé - Sucre,Secundaria,Pregrado,Estudia,NA,No,1,30,1-3,Intermedio,Gratuita,TRUE
-G03-P30,17,Mujer,2,Urbana,Monteria,Pregrado,Técnico/Tecnólogo,Estudia,NA,No,4,34,Más de 3,Intermedio,Premium,TRUE
-G03-P31,59,Hombre,4,Urbana,Bucaramanga,Posgrado,Posgrado,Empleado,4-6,No,3,48,1-3,Intermedio,No usa,FALSE
+G01-P01,15,Hombre,4,Urbana,Medellín,Secundaria,Posgrado,Estudia,NA,No,5,45,1-3,Intermedio,Premium,TRUE
+G01-P02,57,Hombre,4,Urbana,Bucaramanga,Posgrado,Secundaria,Empleado,NA,No,6,50,Menos de 1,Intermedio,Premium,FALSE
+G01-P03,41,Mujer,1,Urbana,bello,Secundaria,Primaria,Hogar,1-2,No,0,0,Más de 3,NA,No usa,FALSE
+G01-P04,46,Hombre,1,Urbana,Bello ( Antioquia ),Secundaria,Secundaria,Empleado,1-2,No,0,42,Menos de 1,NA,No usa,FALSE
+G01-P05,24,Hombre,2,Urbana,Floridablanca,Pregrado,Técnico/Tecnólogo,Desempleado,1-2,No,6,10,Menos de 1,Intermedio,No usa,FALSE
+G01-P06,18,Hombre,2,Urbana,Medellín,Pregrado,Técnico/Tecnólogo,Estudia,1-2,Sí,5,20,Más de 3,Intermedio,Premium,FALSE
+G01-P07,18,Hombre,3,Urbana,Sabanalarga,Pregrado,Técnico/Tecnólogo,Estudia,2-4,No,4,6,1-3,Básico,Premium,FALSE
+G01-P08,16,Hombre,5,Urbana,Medellín,Secundaria,Posgrado,Estudia,Más de 6,No,4,5,1-3,Avanzado,Premium,TRUE
+G01-P09,16,Hombre,4,Urbana,Norte de Santander,Secundaria,Posgrado,Estudia,Más de 6,No,5,35,1-3,Avanzado,Premium,TRUE
+G01-P10,28,Hombre,6,Urbana,Envigado,Posgrado,Posgrado,Independiente,Más de 6,No,3,50,Más de 3,Avanzado,Premium,FALSE
+G01-P11,18,Mujer,5,Urbana,envigado,Pregrado,Posgrado,Estudia,NA,Sí,4,10,Más de 3,Intermedio,Gratuita,FALSE
+G01-P12,30,Hombre,4,Urbana,Medellín,Técnico/Tecnólogo,Técnico/Tecnólogo,Empleado,2-4,No,5,8,Más de 3,Intermedio,Gratuita,FALSE
+G01-P13,22,Mujer,3,Urbana,Pamplona,Pregrado,Pregrado,Independiente,2-4,No,4,4,Más de 3,Avanzado,Premium,FALSE
+G01-P14,8,Mujer,1,Urbana,Bello,Primaria,Secundaria,Estudia,1-2,No,1,40,1-3,NA,No usa,TRUE
+G01-P15,23,Hombre,1,Urbana,Medellín,Secundaria,Secundaria,Empleado,1-2,No,5,20,Más de 3,Básico,No usa,FALSE
+G01-P16,32,Mujer,4,Urbana,Bucaramanga,Posgrado,Pregrado,Pensionado,Más de 6,No,3,48,Más de 3,Intermedio,No usa,FALSE
+G01-P17,23,Hombre,2,Urbana,Medellín,Técnico/Tecnólogo,Secundaria,Estudia,1-2,No,6,45,Más de 3,Intermedio,No usa,FALSE
+G01-P18,34,Hombre,3,Urbana,Giron,Posgrado,Secundaria,Empleado,2-4,No,0,10,Menos de 1,Intermedio,Gratuita,FALSE
+G01-P19,54,Mujer,3,Urbana,Pamplona,Posgrado,Pregrado,Empleado,Más de 6,No,3,8,1-3,Básico,Gratuita,FALSE
+G01-P20,16,Mujer,1,Rural,Sincé,Secundaria,Primaria,Empleado,1-2,No,0,0,Menos de 1,NA,Gratuita,TRUE
+G01-P21,20,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Técnico/Tecnólogo,Empleado,2-4,No,5,12,Más de 3,Avanzado,Premium,FALSE
+G01-P22,22,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Pregrado,Empleado,1-2,No,1,9,Menos de 1,Avanzado,Gratuita,FALSE
+G01-P23,17,Hombre,3,Urbana,Medellin,Técnico/Tecnólogo,Posgrado,Estudia,Más de 6,Sí,0,20,Más de 3,Básico,Premium,TRUE
+G01-P24,36,Mujer,4,Urbana,Bogotá,Posgrado,Posgrado,Empleado,2-4,No,6,9,1-3,Avanzado,Premium,FALSE
+G01-P25,50,Mujer,4,Urbana,Medellín,Posgrado,Secundaria,Empleado,Más de 6,No,3,40,Menos de 1,Intermedio,No usa,FALSE
+G01-P26,18,Hombre,3,Urbana,Itagüí,Pregrado,Posgrado,Estudia,Más de 6,Sí,4,6,1-3,Intermedio,Premium,FALSE
+G01-P27,23,Mujer,2,Rural,Barbosa,Pregrado,Técnico/Tecnólogo,Empleado,Menos de 1,No,2,16,Menos de 1,Avanzado,Premium,FALSE
+G01-P28,19,Mujer,2,Urbana,Medellín,Pregrado,Secundaria,Estudia,Menos de 1,No,2,20,1-3,Intermedio,Premium,FALSE
+G01-P29,15,Hombre,1,Urbana,Sincé - Sucre,Secundaria,Pregrado,Estudia,NA,No,1,30,1-3,Intermedio,Gratuita,TRUE
+G01-P30,17,Mujer,2,Urbana,Monteria,Pregrado,Técnico/Tecnólogo,Estudia,NA,No,4,34,Más de 3,Intermedio,Premium,TRUE
+G01-P31,59,Hombre,4,Urbana,Bucaramanga,Posgrado,Posgrado,Empleado,4-6,No,3,48,1-3,Intermedio,No usa,FALSE
