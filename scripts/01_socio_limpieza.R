@@ -21,7 +21,7 @@ d |> select(consentimiento, sexo, estrato, zona, nivel_educativo,
 d |> count(marca) |> filter(n > 1)
 
 # ---- 2) Códigos y tipos correctos ----
-d <- d |> mutate(codigo = sprintf("G03-P%02d", row_number()))  # las filas ya vienen en orden de llegada
+d <- d |> mutate(codigo = sprintf("G01-P%02d", row_number()))  # las filas ya vienen en orden de llegada
 
 niv <- c("Primaria", "Secundaria", "Técnico/Tecnólogo", "Pregrado", "Posgrado")
 
