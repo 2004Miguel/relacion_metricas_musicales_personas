@@ -1,3 +1,5 @@
 *.pdf
 data/raw/
 consentimientos/
+.~lock*
+playlist*
