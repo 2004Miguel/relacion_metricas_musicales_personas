@@ -52,12 +52,27 @@ socio <- d |>
          dias_actividad_fisica, horas_estudio_trabajo_sem, horas_musica_dia,
          nivel_ingles, cuenta_spotify, menor18)
 
-write_csv(socio, "data/clean/socio.csv")
+write_csv(socio, "datos/socio.csv")
 
-# Bitácora (se completa a mano después)
-d |> select(codigo, marca) |>
-  mutate(encuestador = "", via_lista = "", pregunta_inicial = "", decision_limpieza = "") |>
-  write_csv("bitacora/bitacora.csv")
+# Bitácora (se genera sola; no abrir este CSV en Excel/ONLYOFFICE)
+bit <- d |>
+  mutate(
+    edad_n = as.numeric(edad),
+    id_lista = str_extract(enlace_lista, "playlist/[A-Za-z0-9]+"),
+    repetida = !is.na(id_lista) & (duplicated(id_lista) | duplicated(id_lista, fromLast = TRUE)),
+    marca = format(lubridate::dmy_hms(marca), "%Y-%m-%d %H:%M:%S"),
+    via_lista = if_else(is.na(enlace_lista), "declarada", "spotify"),
+    encuestador = "",
+    pregunta_inicial = "",
+    decision_limpieza = str_c(
+      if_else(edad_n < 18, "menor de 18, marcado, decisión pendiente del grupo; ", ""),
+      if_else(edad_n < 10, "edad no plausible, posible error de digitación; ", ""),
+      if_else(repetida, "enlace repetido (mismo ID), posible lista generada; ", "")
+    ) |> str_remove("; $")
+  ) |>
+  select(codigo, marca, encuestador, via_lista, pregunta_inicial, decision_limpieza)
+
+write_csv(bit, "datos/bitacora.csv")
 
 # ---- 3) Chequeos ----
 cat("Faltantes por columna:\n"); print(colSums(is.na(socio)))

@@ -1,32 +1,33 @@
 codigo,marca,encuestador,via_lista,pregunta_inicial,decision_limpieza
-G01-P01,12/9/26 18:42,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P02,12/9/26 19:08,,spotify,,
-G01-P03,12/9/26 20:02,,declarada,,
-G01-P04,12/9/26 20:11,,declarada,,
-G01-P05,12/9/26 20:43,,declarada,,
-G01-P06,12/9/26 21:22,,spotify,,
-G01-P07,12/10/26 10:02,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P08,12/10/26 10:32,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P09,12/10/26 11:16,,spotify,,
-G01-P10,12/10/26 13:56,,spotify,,
-G01-P11,12/10/26 16:31,,spotify,,
-G01-P12,12/10/26 18:16,,spotify,,
-G01-P13,12/10/26 18:37,,spotify,,
-G01-P14,12/10/26 18:40,,declarada,,"menor de 18 (edad 8), posible error de digitación, decisión pendiente del grupo"
-G01-P15,12/10/26 18:51,,declarada,,
-G01-P16,12/10/26 18:54,,declarada,,
-G01-P17,12/10/26 18:57,,declarada,,
-G01-P18,12/10/26 19:22,,spotify,,
-G01-P19,12/10/26 19:40,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P20,12/10/26 19:46,,spotify,,"enlace de lista de Spotify repetido (mismo ID), posible lista generada"
-G01-P21,12/10/26 20:43,,spotify,,
-G01-P22,12/11/26 7:28,,spotify,,
-G01-P23,12/11/26 10:44,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P24,12/11/26 11:53,,spotify,,
-G01-P25,12/9/26 13:21,,declarada,,
-G01-P26,12/9/26 13:23,,spotify,,
-G01-P27,12/9/26 13:25,,spotify,,"enlace de lista de Spotify repetido (mismo ID), posible lista generada"
-G01-P28,12/9/26 13:30,,spotify,,
-G01-P29,12/9/26 13:35,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P30,12/9/26 13:46,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
-G01-P31,12/9/26 16:39,,declarada,,"fila 31 de 30 pedidas, sin enlace, decisión pendiente del grupo"
+G01-P01,2026-12-09 18:42:40,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P02,2026-12-09 19:08:20,,spotify,,
+G01-P03,2026-12-09 20:02:48,,declarada,,
+G01-P04,2026-12-09 20:11:06,,declarada,,
+G01-P05,2026-12-09 20:43:22,,declarada,,
+G01-P06,2026-12-09 21:22:06,,spotify,,
+G01-P07,2026-12-10 10:02:12,,spotify,,
+G01-P08,2026-12-10 10:32:32,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P09,2026-12-10 11:16:54,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P10,2026-12-10 13:56:38,,spotify,,
+G01-P11,2026-12-10 16:31:55,,spotify,,
+G01-P12,2026-12-10 18:16:25,,spotify,,
+G01-P13,2026-12-10 18:37:20,,spotify,,
+G01-P14,2026-12-10 18:40:23,,declarada,,"menor de 18, marcado, decisión pendiente del grupo; edad no plausible, posible error de digitación"
+G01-P15,2026-12-10 18:51:03,,declarada,,
+G01-P16,2026-12-10 18:54:31,,declarada,,
+G01-P17,2026-12-10 18:57:29,,declarada,,
+G01-P18,2026-12-10 19:22:51,,spotify,,
+G01-P19,2026-12-10 19:40:46,,spotify,,
+G01-P20,2026-12-10 19:46:39,,spotify,,"menor de 18, marcado, decisión pendiente del grupo; enlace repetido (mismo ID), posible lista generada"
+G01-P21,2026-12-10 20:43:23,,spotify,,
+G01-P22,2026-12-11 07:28:21,,spotify,,
+G01-P23,2026-12-11 10:44:27,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P24,2026-12-11 11:53:29,,spotify,,
+G01-P25,2026-12-12 15:30:27,,spotify,,
+G01-P26,2026-12-09 13:21:46,,declarada,,
+G01-P27,2026-12-09 13:23:26,,spotify,,
+G01-P28,2026-12-09 13:25:51,,spotify,,"enlace repetido (mismo ID), posible lista generada"
+G01-P29,2026-12-09 13:30:12,,spotify,,
+G01-P30,2026-12-09 13:35:20,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P31,2026-12-09 13:46:25,,spotify,,"menor de 18, marcado, decisión pendiente del grupo"
+G01-P32,2026-12-09 16:39:47,,declarada,,
