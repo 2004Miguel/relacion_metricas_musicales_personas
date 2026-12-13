@@ -28,3 +28,12 @@ write_xlsx(
   list(canciones = canciones, auditoria = auditoria),
   path = ruta
 )
+
+###########################3
+
+library(here); library(readxl); library(dplyr)
+
+cat("JSON en carpeta:", length(list.files(here("datos", "raw", "musicbrainz"), pattern = "\\.json$")), "\n")
+read_excel(here("datos", "metricas_musicbrainz.xlsx")) |> filter(!is.na(mbid_cancion))
+
+read_excel(here("datos", "metricas_musicbrainz.xlsx"))
