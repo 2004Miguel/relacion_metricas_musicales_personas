@@ -1,4 +1,4 @@
-# Decisiones de limpieza (Persona 1)
+# Decisiones de limpieza (Valentina)
 
 ## Tamaño de la muestra
 - La hoja de respuestas tiene **31 filas**; la guía pide 30 personas distintas.
@@ -26,3 +26,8 @@
 - UNAL: 4 personas (máximo permitido: 10).
 - El enlace de la lista pública no se incluye en `socio.csv` para proteger la identidad.
 - Códigos anónimos G01-P01 a G01-P31, asignados según el orden de llegada de la hoja.
+
+# Decisiones finales (Lina)
+
+- La muestra final del análisis es de 28 personas: faltan canciones de G01-P11, P21 y P31. Esto se debe a que no fue posible sacarle métricas musicales a playlist privada.
+- Las canciones sin rasgos de audio (cerca del 27 %) no se usan en las medias; cada media por persona se calcula con las canciones que sí tienen datos, y `n_canciones_con_audio` indica cuántas son.

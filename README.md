@@ -1,6 +1,6 @@
 # Relación entre métricas musicales y características socioeconómicas
 
-Trabajo exploratorio del Grupo 03. Se buscan patrones e hipótesis; no se prueba causalidad.
+Trabajo exploratorio del Grupo 01. Se buscan patrones e hipótesis; no se prueba causalidad.
 
 ## Estructura
 - `data/raw/`: respuestas originales (no se suben, contienen enlaces personales)
