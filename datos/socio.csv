@@ -23,10 +23,11 @@ G01-P21,20,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Técnico/Tecnólogo,Emp
 G01-P22,22,Hombre,3,Urbana,Medellín,Técnico/Tecnólogo,Pregrado,Empleado,1-2,No,1,9,Menos de 1,Avanzado,Gratuita,FALSE
 G01-P23,17,Hombre,3,Urbana,Medellin,Técnico/Tecnólogo,Posgrado,Estudia,Más de 6,Sí,0,20,Más de 3,Básico,Premium,TRUE
 G01-P24,36,Mujer,4,Urbana,Bogotá,Posgrado,Posgrado,Empleado,2-4,No,6,9,1-3,Avanzado,Premium,FALSE
-G01-P25,50,Mujer,4,Urbana,Medellín,Posgrado,Secundaria,Empleado,Más de 6,No,3,40,Menos de 1,Intermedio,No usa,FALSE
-G01-P26,18,Hombre,3,Urbana,Itagüí,Pregrado,Posgrado,Estudia,Más de 6,Sí,4,6,1-3,Intermedio,Premium,FALSE
-G01-P27,23,Mujer,2,Rural,Barbosa,Pregrado,Técnico/Tecnólogo,Empleado,Menos de 1,No,2,16,Menos de 1,Avanzado,Premium,FALSE
-G01-P28,19,Mujer,2,Urbana,Medellín,Pregrado,Secundaria,Estudia,Menos de 1,No,2,20,1-3,Intermedio,Premium,FALSE
-G01-P29,15,Hombre,1,Urbana,Sincé - Sucre,Secundaria,Pregrado,Estudia,NA,No,1,30,1-3,Intermedio,Gratuita,TRUE
-G01-P30,17,Mujer,2,Urbana,Monteria,Pregrado,Técnico/Tecnólogo,Estudia,NA,No,4,34,Más de 3,Intermedio,Premium,TRUE
-G01-P31,59,Hombre,4,Urbana,Bucaramanga,Posgrado,Posgrado,Empleado,4-6,No,3,48,1-3,Intermedio,No usa,FALSE
+G01-P25,18,Mujer,2,Urbana,Bogotá D.C,Secundaria,Técnico/Tecnólogo,Desempleado,Menos de 1,No,0,0,Más de 3,Básico,Premium,FALSE
+G01-P26,50,Mujer,4,Urbana,Medellín,Posgrado,Secundaria,Empleado,Más de 6,No,3,40,Menos de 1,Intermedio,No usa,FALSE
+G01-P27,18,Hombre,3,Urbana,Itagüí,Pregrado,Posgrado,Estudia,Más de 6,Sí,4,6,1-3,Intermedio,Premium,FALSE
+G01-P28,23,Mujer,2,Rural,Barbosa,Pregrado,Técnico/Tecnólogo,Empleado,Menos de 1,No,2,16,Menos de 1,Avanzado,Premium,FALSE
+G01-P29,19,Mujer,2,Urbana,Medellín,Pregrado,Secundaria,Estudia,Menos de 1,No,2,20,1-3,Intermedio,Premium,FALSE
+G01-P30,15,Hombre,1,Urbana,Sincé - Sucre,Secundaria,Pregrado,Estudia,NA,No,1,30,1-3,Intermedio,Gratuita,TRUE
+G01-P31,17,Mujer,2,Urbana,Monteria,Pregrado,Técnico/Tecnólogo,Estudia,NA,No,4,34,Más de 3,Intermedio,Premium,TRUE
+G01-P32,59,Hombre,4,Urbana,Bucaramanga,Posgrado,Posgrado,Empleado,4-6,No,3,48,1-3,Intermedio,No usa,FALSE
