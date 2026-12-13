@@ -11,27 +11,42 @@ library(purrr)
 library(stringr)
 
 # --- 1. CONFIGURACIÓN DE RUTAS CON HERE ---
-ruta_excel_entrada <- here("datos", "canciones_encuestados_spotify_completo.xlsx")          # Ajusta al nombre de tu archivo
+ruta_excel_entrada <- here("datos", "canciones_encuestados_spotify_completo2.xlsx")          # Ajusta al nombre de tu archivo
 ruta_excel_salida  <- here("datos", "metricas_reccobeats.xlsx")
 dir_raw            <- here("datos", "raw")
 
 dir.create(dir_raw, recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(ruta_excel_salida), recursive = TRUE, showWarnings = FALSE)
 
-# --- 2. LECTURA Y LIMPIEZA DE IDs ---
+# --- 2. LECTURA Y LIMPIEZA DE IDs Y NOMBRES DE ARCHIVO ---
+limpiar_nombre_archivo <- function(texto) {
+  texto |>
+    as.character() |>
+    str_replace_all('[\\\\/:*?"<>|]', "_") |> # Reemplaza caracteres inválidos en Windows/Linux
+    str_squish() |>                           # Elimina espacios múltiples o en los extremos
+    str_remove("\\.+$") |>                    # Elimina puntos al final (problemáticos en Windows)
+    str_sub(1, 100)                           # Limita longitud para evitar errores de ruta larga
+}
+
 canciones <- read_excel(ruta_excel_entrada) |>
   mutate(
-    # Limpia espacios o URLs completas en caso de que algún registro las tenga
     id_spotify = str_trim(as.character(id_spotify)),
     id_spotify = str_remove(id_spotify, "^https://open\\.spotify\\.com/track/"),
     id_spotify = str_remove(id_spotify, "\\?.*$")
   ) |>
   filter(!is.na(id_spotify), id_spotify != "") |>
-  distinct(id_spotify, .keep_all = TRUE)
+  distinct(id_spotify, .keep_all = TRUE) |>
+  mutate(
+    nombre_base = limpiar_nombre_archivo(titulo),
+    # Si algún registro no tiene título, usa su id_spotify como respaldo
+    nombre_base = if_else(is.na(nombre_base) | nombre_base == "", id_spotify, nombre_base),
+    # Evita sobrescribir si hay dos canciones distintas con el mismo título (ej. "Intro", "Intro_1")
+    nombre_archivo = make.unique(nombre_base, sep = "_")
+  )
 
 # --- 3. CONSULTA A LA API DE RECCOBEATS ---
-consultar_reccobeats <- function(track_id) {
-  archivo_json <- file.path(dir_raw, paste0(track_id, ".json"))
+consultar_reccobeats <- function(track_id, nombre_archivo) {
+  archivo_json <- file.path(dir_raw, paste0(nombre_archivo, ".json"))
 
   # Si el JSON ya fue descargado previamente, evita repetir la llamada
   if (file.exists(archivo_json)) {
@@ -53,14 +68,18 @@ consultar_reccobeats <- function(track_id) {
   resp <- req_perform(req)
   cuerpo_crudo <- resp_body_string(resp)
 
-  # Guardar respuesta cruda exacta en formato JSON
   writeLines(cuerpo_crudo, con = archivo_json, useBytes = TRUE)
 
   return(archivo_json)
 }
 
 message("Consultando ", nrow(canciones), " canciones en ReccoBeats...")
-archivos_json <- map_chr(canciones$id_spotify, consultar_reccobeats, .progress = TRUE)
+archivos_json <- map2_chr(
+  canciones$id_spotify,
+  canciones$nombre_archivo,
+  consultar_reccobeats,
+  .progress = TRUE
+)
 
 # --- 4. PARSEO DE LOS JSON CRUDOS ---
 metricas_objetivo <- c(
@@ -89,11 +108,9 @@ parsear_json_reccobeats <- function(ruta_json, id_consultado) {
 
   if (is.null(datos)) return(fila_vacia)
 
-  # La API devuelve la lista de resultados dentro del campo 'content'
   df <- if (!is.null(datos$content)) datos$content else datos
   if (!is.data.frame(df) || nrow(df) == 0) return(fila_vacia)
 
-  # ReccoBeats devuelve 'id' como UUID interno y 'href' con la URL de Spotify
   if ("href" %in% names(df) && !all(is.na(df$href))) {
     df <- df |>
       mutate(id_spotify = str_remove(href, "^https://open\\.spotify\\.com/track/"))
