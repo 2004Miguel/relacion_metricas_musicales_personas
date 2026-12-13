@@ -31,9 +31,36 @@ write_xlsx(
 
 ###########################3
 
-library(here); library(readxl); library(dplyr)
+# Instalar el paquete (solo la primera vez)
+install.packages("cld2")
 
-cat("JSON en carpeta:", length(list.files(here("datos", "raw", "musicbrainz"), pattern = "\\.json$")), "\n")
-read_excel(here("datos", "metricas_musicbrainz.xlsx")) |> filter(!is.na(mbid_cancion))
+# Cargar el paquete
+library(cld2)
+# install.packages(c("dplyr", "stringr", "cld2"))
 
-read_excel(here("datos", "metricas_musicbrainz.xlsx"))
+library(dplyr)
+library(stringr)
+library(cld2)
+library(readxl)
+library(here)
+
+df_canciones <- read_excel(here("datos", "canciones_final.xlsx"))
+
+# Suponiendo que tu dataset se llama df_canciones y tiene la columna 'titulo'
+df_resultado <- df_canciones |>
+  mutate(
+    # 1. Limpiar etiquetas como "(Remastered)", "(feat. ...)" o "- Radio Edit"
+    #    para que no confundan al detector
+    titulo_limpio = str_remove(titulo, "\\s*[\\(\\-].*") |> str_squish(),
+    
+    # 2. Detectar el código ISO del idioma ("en", "es", "fr", etc.)
+    idioma = detect_language(titulo_limpio),
+    
+    # 3. Crear la columna indicadora (TRUE si es inglés, FALSE si no o si es NA)
+    es_ingles = if_else(idioma == "en", "Sí", "No", missing = "No")
+  ) |>
+  select(-titulo_limpio) # Eliminar la columna auxiliar si no la necesitas
+
+print(df_resultado)
+write_xlsx(df_resultado, path = here("datos", "canciones_final.xlsx"))
+
