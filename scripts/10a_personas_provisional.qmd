@@ -1,0 +1,67 @@
+---
+title: "Tabla provisional por persona"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+# PROVISIONAL (Persona 4): tabla por persona para ir probando el análisis.
+library(tidyverse)
+library(readxl)
+library(here)
+
+socio     <- read_csv(here("datos", "socio.csv"), show_col_types = FALSE)
+canciones <- read_excel(here("datos", "canciones_final.xlsx")) |>
+  mutate(ingles = case_when(str_squish(es_ingles) == "Sí" ~ 1,
+                            str_squish(es_ingles) == "No" ~ 0,
+                            TRUE ~ NA_real_))
+
+rasgos <- c("acustica", "bailabilidad", "energia", "instrumentalidad",
+            "vivacidad", "sonoridad", "locucion", "tempo", "valencia")
+
+# Una persona = una fila. Las medias usan solo las canciones con dato.
+personas <- canciones |>
+  group_by(codigo = cod_persona) |>
+  summarise(
+    n_canciones            = n(),
+    n_canciones_con_audio  = sum(!is.na(valencia)),
+    across(all_of(rasgos),
+           list(media = \(x) mean(x, na.rm = TRUE),
+                mediana = \(x) median(x, na.rm = TRUE),
+                sd = \(x) sd(x, na.rm = TRUE),
+                iqr = \(x) IQR(x, na.rm = TRUE)),
+           .names = "{.col}_{.fn}"),
+    prop_explicita         = mean(contenido_explicito, na.rm = TRUE),
+    n_canciones_con_idioma = sum(!is.na(ingles)),
+    prop_ingles            = mean(ingles, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+base <- socio |>
+  inner_join(personas, by = "codigo") |>
+  mutate(nivel_ingles = factor(nivel_ingles, ordered = TRUE,
+                               levels = c("Básico", "Intermedio", "Avanzado")),
+         estrato = factor(estrato, levels = 1:6, ordered = TRUE),
+         grupo_estrato = cut(as.numeric(as.character(estrato)),
+                             c(0, 2, 4, 6), labels = c("1-2", "3-4", "5-6")))
+
+dir.create(here("datos", "provisional"), showWarnings = FALSE, recursive = TRUE)
+write_csv(base, here("datos", "provisional", "base_provisional.csv"))
+
+# Controles
+cat("Personas en la base:", nrow(base), "\n")
+cat("Sin canciones:", paste(setdiff(socio$codigo, personas$codigo), collapse = ", "), "\n")
+cat("Canciones sin idioma:", sum(is.na(canciones$ingles)), "de", nrow(canciones), "\n")
+base |> filter(n_canciones_con_audio < 15 | n_canciones_con_idioma < 15) |>
+  select(codigo, n_canciones, n_canciones_con_audio, n_canciones_con_idioma) |> print()
+
+# Ver la proporción de inglés por persona
+base |>
+  select(codigo, estrato, n_canciones_con_idioma, prop_ingles) |>
+  arrange(desc(prop_ingles)) |>
+  print(n = Inf)
+
+summary(base$prop_ingles)
+```

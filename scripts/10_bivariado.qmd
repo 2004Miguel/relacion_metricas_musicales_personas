@@ -1,0 +1,134 @@
+---
+title: "Relaciones bivariadas: métricas musicales y variables socioeconómicas"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here)
+
+base <- read_csv(here("datos", "provisional", "base_provisional.csv"),
+                 show_col_types = FALSE) |>
+  mutate(grupo_estrato = factor(grupo_estrato, levels = c("1-2", "3-4", "5-6")),
+         nivel_ingles  = factor(nivel_ingles, ordered = TRUE,
+                                levels = c("Básico", "Intermedio", "Avanzado"))) |>
+  filter(n_canciones_con_audio > 0)
+
+# Spearman con n, rho y p en una fila
+spearman <- function(d, x, y, etiqueta) {
+  d <- d |> drop_na(all_of(c(x, y)))
+  t <- cor.test(d[[x]], d[[y]], method = "spearman", exact = FALSE)
+  tibble(relacion = etiqueta, n = nrow(d),
+         rho = unname(t$estimate), p = t$p.value)
+}
+
+# Gráfico de dispersión con tendencia suave
+dispersion <- function(d, x, y, titulo, xlab, ylab) {
+  ggplot(d, aes(.data[[x]], .data[[y]])) +
+    geom_point(size = 2.5, alpha = .8) +
+    geom_smooth(method = "loess", se = FALSE, formula = y ~ x, linewidth = .8) +
+    labs(title = titulo, x = xlab, y = ylab) +
+    theme_minimal(base_size = 13)
+}
+```
+
+La base tiene **`r nrow(base)` personas**. Cada punto de los gráficos es una persona (nunca una canción).
+
+## 1. Nivel socioeconómico y música anglo
+
+`prop_ingles` es la proporción de canciones en inglés de cada persona.
+
+```{r}
+#| label: p1
+ggplot(base, aes(grupo_estrato, prop_ingles)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = .1, size = 2.5, alpha = .8) +
+  labs(title = "Proporción de música en inglés según el estrato",
+       x = "Estrato (agrupado)", y = "Proporción de canciones en inglés") +
+  theme_minimal(base_size = 13)
+
+base |> count(grupo_estrato) |> knitr::kable()
+
+r1 <- base |> mutate(estrato_num = as.numeric(as.character(estrato))) |>
+  spearman("estrato_num", "prop_ingles", "Estrato vs. prop. inglés")
+```
+
+Los estratos 5 y 6 tienen muy pocas personas, por eso se agrupan en tres niveles.
+
+### 1b. Complemento: nivel de inglés autodeclarado
+
+```{r}
+#| label: p1b
+d1b <- base |> drop_na(nivel_ingles, prop_ingles)
+
+ggplot(d1b, aes(nivel_ingles, prop_ingles)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = .1, size = 2.5, alpha = .8) +
+  labs(title = "Proporción de música en inglés según el nivel de inglés",
+       x = "Nivel de inglés (autodeclarado)",
+       y = "Proporción de canciones en inglés") +
+  theme_minimal(base_size = 13)
+
+d1b |> group_by(nivel_ingles) |>
+  summarise(personas = n(), mediana = median(prop_ingles), media = mean(prop_ingles)) |>
+  knitr::kable(digits = 2)
+
+r1b <- d1b |> mutate(ingles_num = as.numeric(nivel_ingles)) |>
+  spearman("ingles_num", "prop_ingles", "Nivel de inglés vs. prop. inglés")
+```
+
+Quienes no declararon su nivel de inglés se excluyen de esta parte (casos completos).
+
+## 2. Edad y valencia
+
+```{r}
+#| label: p2
+dispersion(base, "edad", "valencia_media",
+           "Valencia media de las canciones según la edad",
+           "Edad (años)", "Valencia media (0 = triste, 1 = alegre)")
+
+r2 <- spearman(base, "edad", "valencia_media", "Edad vs. valencia")
+```
+
+## 3. Actividad física y bailabilidad
+
+```{r}
+#| label: p3
+dispersion(base, "dias_actividad_fisica", "bailabilidad_media",
+           "Bailabilidad media según los días de actividad física por semana",
+           "Días de actividad física por semana", "Bailabilidad media (0 a 1)")
+
+r3 <- spearman(base, "dias_actividad_fisica", "bailabilidad_media",
+               "Actividad física vs. bailabilidad")
+```
+
+## 4. Horas de estudio o trabajo e instrumentalidad
+
+```{r}
+#| label: p4
+dispersion(base, "horas_estudio_trabajo_sem", "instrumentalidad_media",
+           "Instrumentalidad media según las horas semanales de estudio o trabajo",
+           "Horas de estudio o trabajo por semana", "Instrumentalidad media (0 a 1)")
+
+r4 <- spearman(base, "horas_estudio_trabajo_sem", "instrumentalidad_media",
+               "Estudio/trabajo vs. instrumentalidad")
+```
+
+La instrumentalidad suele estar muy concentrada cerca de 0, por eso se usa
+Spearman (basada en rangos) y no Pearson.
+
+## Resumen
+
+```{r}
+#| label: resumen
+bind_rows(r1, r1b, r2, r3, r4) |>
+  mutate(rho = round(rho, 2), p = round(p, 3)) |>
+  knitr::kable()
+```
+
+Con `r nrow(base)` personas, un rho debe pasar de aproximadamente 0.37 en valor absoluto para ser significativo al 5 %.

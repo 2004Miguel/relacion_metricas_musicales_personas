@@ -1,0 +1,292 @@
+---
+title: "LA PREFERENCIA MUSICAL NO TIENE RELACIÓN "
+subtitle: "Grupo G01 ·  Lina Isabel Mejía Rivera,  Valentina Hernández Sierra, Miguel Anjel Salazar Jaramillo, Pablo José Osorio · Universidad Nacional de Colombia · Estadística Descriptiva y Análisis Exploratorio de Datos (3006927) · Semestre 2026-02"
+format:
+  typst:
+    papersize: a0
+    columns: 3
+    fontsize: 32pt
+    keep-typ: true
+    margin:
+      x: 2.5cm
+      y: 2.5cm
+    fig-format: png
+    fig-dpi: 150
+    include-in-header:
+      text: |
+        #show heading.where(level: 1): it => block(width: 100%, above: 1.4em, below: 0.6em)[
+          #set text(size: 40pt, weight: "bold", fill: rgb("#0f6e43"))
+          #it.body
+          #line(length: 100%, stroke: 2pt + rgb("#0f6e43"))
+        ]
+        #set par(justify: true, leading: 0.7em)
+        #set figure.caption(separator: [. ])
+        #show figure.caption: set text(size: 24pt)
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(readxl)
+library(here)
+
+theme_set(theme_minimal(base_size = 20) +
+            theme(plot.title = element_text(face = "bold", size = 20),
+                  panel.grid.minor = element_blank()))
+
+base <- read_csv(here("datos", "provisional", "base_provisional.csv"),
+                 show_col_types = FALSE) |>
+  mutate(grupo_estrato = factor(grupo_estrato, levels = c("1-2", "3-4", "5-6")),
+         nivel_ingles = factor(nivel_ingles, ordered = TRUE,
+                               levels = c("Básico", "Intermedio", "Avanzado"))) |>
+  filter(n_canciones_con_audio > 0)
+
+canciones <- read_excel(here("datos", "canciones_final.xlsx"))
+
+# --- utilidades ---
+sp <- function(x, y) {
+  d <- tibble(x = x, y = y) |> drop_na()
+  t <- cor.test(d$x, d$y, method = "spearman", exact = FALSE)
+  list(rho = unname(t$estimate), p = t$p.value, n = nrow(d))
+}
+fr <- function(r) sprintf("rho = %.2f, p = %s, n = %d", r$rho,
+                          ifelse(r$p < .001, "< 0,001", sprintf("%.2f", r$p)), r$n)
+ff <- function(x, d = 2) format(round(x, d), decimal.mark = ",")
+
+# --- resultados (todo se calcula aquí para que el póster sea reproducible) ---
+estrato_num <- as.numeric(as.character(base$estrato))
+r1 <- sp(estrato_num, base$prop_ingles)
+r1b <- sp(as.numeric(base$nivel_ingles), base$prop_ingles)
+r2 <- sp(base$edad, base$valencia_media)
+r3 <- sp(base$dias_actividad_fisica, base$bailabilidad_media)
+r4 <- sp(base$horas_estudio_trabajo_sem, base$instrumentalidad_media)
+r_edad_horas <- sp(base$edad, base$horas_estudio_trabajo_sem)
+
+# Correlación parcial (horas vs. instrumentalidad, controlando la edad)
+d4 <- base |> drop_na(horas_estudio_trabajo_sem, instrumentalidad_media, edad)
+parcial <- cor(resid(lm(rank(d4$horas_estudio_trabajo_sem) ~ rank(d4$edad))),
+               resid(lm(rank(d4$instrumentalidad_media) ~ rank(d4$edad))))
+
+# --- calidad de los datos ---
+n_pers   <- nrow(base)
+n_canc   <- nrow(canciones)
+pct_audio <- 100 * mean(!is.na(canciones$valencia))
+pct_idioma <- 100 * mean(!is.na(canciones$es_ingles))
+pct_pais <- 100 * mean(!is.na(canciones$pais_artista))
+n_unal <- sum(startsWith(base$unal, "S"), na.rm = TRUE)
+n_menores <- sum(base$edad < 18, na.rm = TRUE)
+n_spotify <- sum(base$cuenta_spotify != "No usa", na.rm = TRUE)
+n_decl <- sum(base$cuenta_spotify == "No usa", na.rm = TRUE)
+
+# --- caso atípico en la relación horas vs. instrumentalidad ---
+res <- resid(lm(rank(d4$instrumentalidad_media) ~ rank(d4$horas_estudio_trabajo_sem)))
+atipico <- d4[which.max(abs(res)), ]
+
+# --- PCA ---
+vars <- paste0(c("acustica", "bailabilidad", "energia", "instrumentalidad",
+                 "vivacidad", "sonoridad", "locucion", "tempo", "valencia"), "_media")
+mat <- base |> select(codigo, all_of(vars)) |> drop_na()
+M <- as.data.frame(select(mat, -codigo)); rownames(M) <- mat$codigo
+pca <- prcomp(M, scale. = TRUE)
+vp <- pca$sdev^2 / sum(pca$sdev^2)
+```
+
+# Preguntas
+
+**Pregunta general.** ¿Hay alguna relación entre el nivel socioeconómico y la preferencia por la música en inglés?
+
+**Preguntas específicas**
+
+1. ¿Es válido afirmar que los jóvenes presentan menor nivel de valencia (alegría) a partir de sus elecciones musicales?
+2. ¿Existe asociación entre el nivel de actividad física y la bailabilidad de la música que se escucha?
+3. ¿Las personas con más horas de estudio o trabajo escuchan música más instrumental?
+
+
+# Selección de la muestra
+
+*Método de Selección* Muestreo por conveniencia. Las personas seleccionadas para participar en esta actividad, se contactaron vía WhatsApp, dónde el principal criterio fue ser conocido por el encuestador y que los participantes cubrieran un amplio rango de edad.
+
+*Sesgos posibles:* Predomino de personas de Medellín y su área metropolitana, y pocos datos en los estratos 5 y 6. 
+
+Se obtuvo información de 32 personas (no aleatoria) quienes diligenciaron un formulario de Google Forms, de manera anónima; `r n_spotify` entregaron su lista de Spotify y `r n_decl` declararon sus 30 canciones favoritas,  manualmente. Además, 3 individuos fueron excluidos porque sus playlist estaban privadas. `r n_unal` son estudiantes de la UNAL y `r n_menores` son menores de edad; las edades cubren un rango entre `r min(base$edad)` y `r max(base$edad)` años.
+
+# Datos y métodos
+
+**Variables sociodemográficas** 
+
+```{=typst}
+#block(width: 100%)[
+#set par(justify: false, leading: 0.5em)
+#set text(size: 19pt)
+#let g(t) = table.cell(colspan: 3, fill: rgb("#0f6e43"), inset: (x: 8pt, y: 5pt), text(fill: white, weight: "bold")[#t])
+#let f(n, tp, m) = (text(size: 0.9em, raw(n)), tp, m)
+#table(columns: (8.4cm, 3.1cm, 1fr), stroke: (x, y) => (bottom: 0.4pt + rgb("#cfe5d8")),
+  inset: (x: 6pt, y: 3pt), align: left + horizon,
+  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Métrica*]),
+  g[Demográficas],
+  ..f("edad", "Discreta", "Años cumplidos"),
+  ..f("sexo", "Nominal", "Mujer, Hombre, Prefiere no responder"),
+  ..f("zona", "Nominal", "Urbana, Rural"),
+  ..f("municipio", "Nominal", "Municipio de residencia"),
+  ..f("menor18", "Binaria", "Verdadero si es menor de 18 años"),
+  g[Socioeconómicas],
+  ..f("estrato", "Ordinal", "1 a 6 (estrato de la vivienda)"),
+  ..f("ingreso_smmlv", "Ordinal", "Rangos de salarios mínimos: <1, 1–2, 2–4, 4–6, >6"),
+  ..f("nivel_educativo", "Ordinal", "Primaria a Posgrado (más alto alcanzado o en curso)"),
+  ..f("nivel_educativo_padres", "Ordinal", "Primaria a Posgrado (el más alto entre madre y padre)"),
+  ..f("ocupacion", "Nominal", "Estudia, Empleado, Independiente, Hogar, Desempleado, Pensionado"),
+  ..f("unal", "Binaria", "Sí / No es estudiante de la UNAL"),
+  g[Hábitos e idioma],
+  ..f("dias_actividad_fisica", "Discreta", "Días por semana (0 a 7)"),
+  ..f("horas_estudio_trabajo_sem", "Discreta", "Horas por semana"),
+  ..f("horas_musica_dia", "Ordinal", "<1, 1–3, >3 horas al día"),
+  ..f("nivel_ingles", "Ordinal", "Básico, Intermedio, Avanzado (autodeclarado)"),
+  ..f("cuenta_spotify", "Nominal", "Premium, Gratuita, No usa"),
+)
+]
+```
+
+**Variables musicales** 
+
+```{=typst}
+#block(width: 100%)[
+#set par(justify: false, leading: 0.5em)
+#set text(size: 19pt)
+#let g(t) = table.cell(colspan: 3, fill: rgb("#0f6e43"), inset: (x: 8pt, y: 5pt), text(fill: white, weight: "bold")[#t])
+#let f(n, tp, m) = (text(size: 0.9em, raw(n)), tp, m)
+#table(columns: (8.4cm, 3.1cm, 1fr), stroke: (x, y) => (bottom: 0.4pt + rgb("#cfe5d8")),
+  inset: (x: 6pt, y: 3pt), align: left + horizon,
+  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Métrica*]),
+  g[Identificación],
+  ..f("cod_persona, posicion, titulo, artista", "Texto", "Persona, lugar en su lista, título y artista"),
+  ..f("id_spotify, isrc, mbid_cancion, mbid_artista", "Código", "Identificadores de la canción y del artista"),
+  g[Rasgos de audio · ReccoBeats],
+  ..f("acustica", "Continua", "0 a 1: probabilidad de ser acústica"),
+  ..f("bailabilidad", "Continua", "0 a 1: qué tan bailable es"),
+  ..f("energia", "Continua", "0 a 1: intensidad y actividad"),
+  ..f("instrumentalidad", "Continua", "0 a 1: probabilidad de no tener voz"),
+  ..f("vivacidad", "Continua", "0 a 1: probabilidad de ser en vivo"),
+  ..f("sonoridad", "Continua", "Decibelios (dB), valores negativos"),
+  ..f("locucion", "Continua", "0 a 1: presencia de palabra hablada"),
+  ..f("tempo", "Continua", "Pulsos por minuto"),
+  ..f("valencia", "Continua", "0 a 1: de triste a alegre"),
+  g[Catálogo · Deezer],
+  ..f("ranking_popularidad", "Discreta", "Ranking: mayor valor, mayor popularidad"),
+  ..f("bpm", "Continua", "Pulsos por minuto"),
+  ..f("duracion", "Discreta", "Segundos"),
+  ..f("contenido_explicito", "Binaria", "1 si la letra es explícita, 0 si no"),
+  ..f("fecha_lanzamiento", "Fecha", "Año-mes-día"),
+  g[Artista y género · MusicBrainz],
+  ..f("pais_artista, area_artista", "Nominal", "País del artista: código y nombre"),
+  ..f("generos, etiquetas, origen_genero", "Nominal", "Géneros y etiquetas, y de dónde se tomaron"),
+  g[Idioma],
+  ..f("es_ingles", "Binaria", "Sí / No: la letra principal está en inglés"),
+)
+]
+```
+
+```{=typst}
+#colbreak()
+```
+
+
+# Resultados
+
+```{r}
+#| label: fig-estrato
+#| fig-cap: !expr 'sprintf("El estrato no distingue cuánta música en inglés se escucha (%s).", fr(r1))'
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(base, aes(grupo_estrato, prop_ingles)) +
+  geom_boxplot(outlier.shape = NA, fill = "#e8f5ee") +
+  geom_jitter(width = .12, size = 3, alpha = .8, colour = "#0f6e43") +
+  labs(title = "Proporción de música en inglés según el estrato",
+       x = "Estrato (agrupado)", y = "Proporción de canciones en inglés")
+```
+
+```{r}
+#| label: fig-edad
+#| fig-cap: !expr 'sprintf("La valencia media tiende a subir con la edad, pero la relación es débil (%s).", fr(r2))'
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(base, aes(edad, valencia_media)) +
+  geom_point(size = 3, alpha = .8, colour = "#0f6e43") +
+  geom_smooth(method = "loess", se = FALSE, formula = y ~ x, colour = "grey30") +
+  labs(title = "Valencia media según la edad",
+       x = "Edad (años)", y = "Valencia media (0 = triste, 1 = alegre)")
+```
+
+```{r}
+#| label: fig-actividad
+#| fig-cap: !expr 'sprintf("No se observa relación entre la actividad física y la bailabilidad (%s).", fr(r3))'
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(base, aes(dias_actividad_fisica, bailabilidad_media)) +
+  geom_point(size = 3, alpha = .8, colour = "#0f6e43") +
+  geom_smooth(method = "loess", se = FALSE, formula = y ~ x, colour = "grey30") +
+  labs(title = "Bailabilidad media según la actividad física",
+       x = "Días de actividad física por semana", y = "Bailabilidad media (0 a 1)")
+```
+
+```{r}
+#| label: fig-horas
+#| fig-cap: !expr 'sprintf("Quienes estudian o trabajan más horas escuchan música más instrumental (%s).", fr(r4))'
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(base, aes(horas_estudio_trabajo_sem, instrumentalidad_media)) +
+  geom_point(size = 3, alpha = .8, colour = "#0f6e43") +
+  geom_smooth(method = "loess", se = FALSE, formula = y ~ x, colour = "grey30") +
+  geom_point(data = atipico, size = 5, shape = 21, stroke = 2, colour = "firebrick") +
+  labs(title = "Instrumentalidad media según las horas de estudio o trabajo",
+       x = "Horas de estudio o trabajo por semana", y = "Instrumentalidad media (0 a 1)")
+```
+
+```{r}
+#| label: fig-pca
+#| fig-cap: !expr 'sprintf("Los dos primeros componentes explican el %.0f %% de la variación en los rasgos musicales de las personas.", 100 * sum(vp[1:2]))'
+#| fig-width: 9
+#| fig-height: 5.8
+cargas <- as_tibble(pca$rotation[, 1:2], rownames = "rasgo") |>
+  mutate(rasgo = str_remove(rasgo, "_media"))
+scores <- as_tibble(pca$x[, 1:2], rownames = "codigo") |>
+  left_join(select(base, codigo, grupo_estrato), by = "codigo")
+esc <- 3
+ggplot(scores, aes(PC1, PC2)) +
+  geom_hline(yintercept = 0, colour = "grey85") + geom_vline(xintercept = 0, colour = "grey85") +
+  geom_point(aes(colour = grupo_estrato), size = 3.5) +
+  geom_segment(data = cargas, aes(x = 0, y = 0, xend = PC1 * esc, yend = PC2 * esc),
+               arrow = arrow(length = unit(.25, "cm")), colour = "firebrick") +
+  geom_text(data = cargas, aes(PC1 * esc * 1.12, PC2 * esc * 1.12, label = rasgo),
+            colour = "firebrick", size = 5.5) +
+  labs(title = "Personas según sus rasgos musicales (PCA)", colour = "Estrato",
+       x = sprintf("PC1 (%.0f %%)", 100 * vp[1]), y = sprintf("PC2 (%.0f %%)", 100 * vp[2]))
+```
+
+```{=typst}
+#colbreak()
+```
+
+# Hallazgos principales
+
+- **Música en inglés y nivel socioeconómico:** no hay asociación apreciable con el estrato (`r fr(r1)`) ni con el nivel de inglés autodeclarado (`r fr(r1b)`).
+- **Estudio o trabajo e instrumentalidad:** la única relación que supera el umbral (`r fr(r4)`). Se mantiene al controlar la edad (correlación parcial = `r ff(parcial)`; la edad se asocia débilmente con las horas, `r fr(r_edad_horas)`).
+- **Edad y valencia:** relación débil y no concluyente (`r fr(r2)`).
+- **Actividad física y bailabilidad:** sin relación clara (`r fr(r3)`).
+
+**Una persona fuera del patrón.** `r atipico$codigo` (`r atipico$edad` años, `r atipico$horas_estudio_trabajo_sem` horas semanales de estudio o trabajo, instrumentalidad media de `r ff(atipico$instrumentalidad_media)`) es la que más se aleja de la tendencia de la @fig-horas.
+
+# Limitaciones
+
+La muestra es pequeña (`r n_pers` personas) y no aleatoria, por lo que no generaliza. Se hicieron varias pruebas, y alguna puede salir significativa por azar: el resultado de las horas de estudio es una pista exploratoria y no un hallazgo firme. Las métricas son de ReccoBeats, no de Spotify, y las canciones sin ellas (`r ff(100 - pct_audio, 0)` %) pudieron no faltar al azar. Las listas de Spotify (comportamiento reciente) y las declaradas (recuerdo y preferencia) no son equivalentes.
+
+# Pregunta abierta
+
+¿Se mantendría la relación entre las horas de estudio o trabajo y la música instrumental en una muestra más grande y aleatoria, y la explicaría el uso que se da a la música mientras se estudia?
+
+# Repositorio
+
+Código y datos reproducibles: <https://github.com/2004Miguel/relacion_metricas_musicales_personas>
