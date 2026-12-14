@@ -1,0 +1,117 @@
+---
+title: "Exploración multivariada: PCA y agrupamiento de personas"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(here)
+
+base <- read_csv(here("datos", "provisional", "base_provisional.csv"),
+                 show_col_types = FALSE) |>
+  filter(n_canciones_con_audio > 0)
+
+rasgos <- c("acustica", "bailabilidad", "energia", "instrumentalidad",
+            "vivacidad", "sonoridad", "locucion", "tempo", "valencia")
+vars <- paste0(rasgos, "_media")
+
+# Matriz persona x rasgo (una fila por persona)
+X <- base |> select(codigo, all_of(vars)) |> drop_na()
+mat <- X |> select(-codigo) |> as.data.frame()
+rownames(mat) <- X$codigo
+```
+
+Se usan las **medias por persona** de los 9 rasgos de audio (`r nrow(mat)` personas).
+Los rasgos están en escalas muy distintas (el tempo va de ~60 a 200 y la
+valencia de 0 a 1), por eso se **estandarizan** antes de ambos análisis.
+
+## 1. Análisis de componentes principales (PCA)
+
+```{r}
+#| label: pca
+pca <- prcomp(mat, scale. = TRUE)
+
+varianza <- tibble(componente = paste0("PC", seq_along(pca$sdev)),
+                   prop = pca$sdev^2 / sum(pca$sdev^2)) |>
+  mutate(acumulada = cumsum(prop))
+knitr::kable(varianza |> mutate(across(where(is.numeric), \(x) round(x, 3))))
+
+ggplot(varianza, aes(fct_inorder(componente), prop)) +
+  geom_col(fill = "grey40") +
+  labs(title = "Los primeros componentes concentran la variación de los rasgos de audio",
+       x = NULL, y = "Proporción de la varianza") +
+  theme_minimal(base_size = 13)
+```
+
+### Qué significa cada eje
+
+```{r}
+#| label: cargas
+cargas <- as_tibble(pca$rotation[, 1:2], rownames = "rasgo") |>
+  mutate(rasgo = str_remove(rasgo, "_media"))
+knitr::kable(cargas |> mutate(across(where(is.numeric), \(x) round(x, 2))))
+```
+
+Interpreta cada componente mirando las cargas más altas (en valor absoluto)
+y su signo: los rasgos con cargas grandes del mismo signo "suben juntos".
+
+### Mapa de las personas
+
+```{r}
+#| label: biplot
+scores <- as_tibble(pca$x[, 1:2], rownames = "codigo") |>
+  left_join(select(base, codigo, edad, grupo_estrato), by = "codigo")
+
+esc <- 3  # factor para que las flechas se vean
+ggplot(scores, aes(PC1, PC2)) +
+  geom_hline(yintercept = 0, colour = "grey85") +
+  geom_vline(xintercept = 0, colour = "grey85") +
+  geom_point(aes(colour = grupo_estrato), size = 3) +
+  geom_segment(data = cargas, aes(x = 0, y = 0, xend = PC1 * esc, yend = PC2 * esc),
+               arrow = arrow(length = unit(.2, "cm")), colour = "firebrick") +
+  geom_text(data = cargas, aes(PC1 * esc * 1.1, PC2 * esc * 1.1, label = rasgo),
+            colour = "firebrick", size = 3.5) +
+  labs(title = "Personas según sus rasgos musicales (PC1 y PC2)",
+       x = sprintf("PC1 (%.0f %%)", 100 * varianza$prop[1]),
+       y = sprintf("PC2 (%.0f %%)", 100 * varianza$prop[2]),
+       colour = "Estrato") +
+  theme_minimal(base_size = 13)
+```
+
+## 2. Agrupamiento jerárquico de personas
+
+```{r}
+#| label: cluster
+#| fig-height: 6
+hc <- hclust(dist(scale(mat)), method = "ward.D2")
+plot(hc, main = "Agrupamiento jerárquico de personas (Ward)", xlab = "", sub = "", cex = .7)
+
+k <- 3                      # cambiar según el dendrograma
+rect.hclust(hc, k = k, border = "firebrick")
+grupos <- tibble(codigo = names(cutree(hc, k)), grupo = factor(cutree(hc, k)))
+```
+
+### Perfil de cada grupo
+
+```{r}
+#| label: perfil
+perfil <- base |>
+  inner_join(grupos, by = "codigo") |>
+  group_by(grupo) |>
+  summarise(n = n(),
+            across(all_of(vars), \(x) mean(x)),
+            edad_mediana = median(edad),
+            estrato_mediano = median(as.numeric(as.character(estrato))),
+            .groups = "drop")
+knitr::kable(perfil |> mutate(across(where(is.numeric), \(x) round(x, 2))))
+```
+
+Describe cada grupo en términos **musicales** (qué rasgos tiene altos o bajos
+frente a los demás) y luego en términos **sociales** (edad, estrato, etc.).
+Con tan pocas personas, los grupos son una descripción, no una clasificación
+definitiva.
