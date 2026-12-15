@@ -2,31 +2,36 @@
 
 Trabajo exploratorio del Grupo 01. Se buscan patrones e hipótesis; no se prueba causalidad.
 
-## Estructura
-- `data/raw/`: respuestas originales (no se suben, contienen enlaces personales)
-- `data/clean/socio.csv`: base socioeconómica limpia
-- `scripts/01_socio_limpieza.R`: limpieza y descriptiva
-- `bitacora/bitacora.csv`: registro del reclutamiento
-- `docs/`: figuras, resumen numérico y sección "Muestra y sesgos"
-- `decisiones.md`: decisiones de limpieza
+## Datos y estructura
+- `datos/respuestas_encuestas_musical2.xlsx`: respuestas locales de la encuesta.
+- `datos/canciones_encuestados_spotify2.xlsx` y `datos/canciones_encuestados_spotify_completo2.xlsx`: instantáneas de canciones y auditoría, incluidos los IDs resueltos previamente.
+- `datos/raw/{reccobeats,deezer,musicbrainz}/`: respuestas JSON locales utilizadas para calcular las métricas y metadatos.
+- `datos/*.xlsx`, `datos/socio.csv`, `datos/bitacora.csv` y `docs/`: resultados generados o material del análisis.
 
-## Construcción de `datos/canciones_final.xlsx`
+## Flujo original de consulta y preparación de datos
 
-El archivo reúne las canciones asociadas a cada persona encuestada y enriquece cada registro con métricas y metadatos obtenidos de servicios musicales. La columna `cod_persona` conserva la relación con la persona y `id_spotify` sirve como clave para cruzar la canción con los datos externos. El proceso está implementado en varios scripts de R y se ejecuta en este orden:
+Para obtener por primera vez los datos externos fue necesario conectarse a las APIs de Spotify, ReccoBeats, Deezer y MusicBrainz. Esa consulta inicial se hizo para guardar localmente las respuestas y los resultados intermedios; las ejecuciones posteriores pueden reproducir el procesamiento sin internet a partir de esos archivos.
 
-1. **Obtener canciones de playlists — `scripts/canciones_playlist.R`.** Lee de la hoja `Respuestas de formulario 1` el código de cada persona y el enlace a su playlist. Extrae el identificador de la playlist y consulta la API de Spotify con autorización OAuth. Si la playlist es accesible, recoge sus canciones (hasta las 50 agregadas más recientemente), sus títulos, artistas e IDs de Spotify. También genera una hoja de auditoría con el resultado de cada consulta, incluidos los enlaces ausentes o inválidos y los errores de acceso. Guarda las canciones y la auditoría en `datos/canciones_encuestados_spotify2.xlsx`.
+El flujo de obtención original fue:
 
-2. **Añadir canciones declaradas en la encuesta — `scripts/canciones_manuales.R`.** Lee las respuestas de las columnas «Canción 1» a «Canción 30», las pasa a formato de una canción por fila y conserva el código de persona. Separa título y artista cuando están escritos con guion o punto y coma, y busca cada canción en la API de búsqueda de Spotify para obtener su `id_spotify`. Después une estas declaraciones con las canciones de playlists y actualiza la auditoría. El resultado es `datos/canciones_encuestados_spotify_completo2.xlsx`; las canciones que no se logran identificar pueden quedar sin ID.
+1. **Spotify — canciones e identificadores.** Se leyeron los enlaces de playlists de la encuesta y se consultaron sus canciones con autorización OAuth. Las canciones escritas manualmente se buscaron por título y artista para obtener sus IDs de Spotify. Los resultados se guardaron en `datos/canciones_encuestados_spotify2.xlsx` y `datos/canciones_encuestados_spotify_completo2.xlsx`, con hojas de auditoría.
+2. **ReccoBeats — rasgos de audio.** Se consultaron las canciones identificadas por Spotify ID para obtener *acousticness*, *danceability*, *energy*, *instrumentalness*, *liveness*, *loudness*, *speechiness*, *tempo* y *valence*. Las respuestas crudas se conservaron como JSON en `datos/raw/reccobeats/` (hay además un JSON legado en `datos/raw/`). El procesamiento local las transforma en `datos/metricas_reccobeats.xlsx` y las une con las canciones en `datos/canciones_con_metricas.xlsx`.
+3. **Deezer — popularidad y metadatos.** Se buscaron canciones por título y artista principal y se consultó el detalle de cada coincidencia para recuperar popularidad, BPM, duración, contenido explícito, fecha de lanzamiento e ISRC. Las respuestas JSON se guardaron en `datos/raw/deezer/`; de ellas se derivan `datos/metricas_deezer.xlsx` y `datos/canciones_completo.xlsx`.
+4. **MusicBrainz — identificadores, procedencia y taxonomía.** Se buscó primero por ISRC y, cuando no había coincidencia, por título y artista. Se guardaron respuestas de grabaciones y artistas en `datos/raw/musicbrainz/`; el procesamiento produce `datos/metricas_musicbrainz.xlsx` y `datos/canciones_final.xlsx`.
+5. **Procesamiento local.** Las uniones se realizan mediante `id_spotify`, preservando las canciones aunque falten métricas. La clasificación de idioma se calcula localmente a partir del título con `cld2`.
 
-3. **Extraer rasgos de audio — `scripts/metricas_canciones.R`.** Consulta ReccoBeats por ID de Spotify y guarda las respuestas JSON en `datos/raw/`. De cada respuesta extrae *acousticness*, *danceability*, *energy*, *instrumentalness*, *liveness*, *loudness*, *speechiness*, *tempo* y *valence*. Las métricas se guardan en `datos/metricas_reccobeats.xlsx`. `scripts/union_metricas_canciones.R` normaliza los IDs y une esas métricas a la base de canciones mediante un cruce izquierdo, manteniendo las canciones aunque no tengan métricas; produce `datos/canciones_con_metricas.xlsx`.
+Por tanto, el proyecto no afirma que la primera adquisición de los datos fuera offline: las llamadas a las APIs fueron el paso de recolección inicial que permitió construir y conservar la versión reproducible local. Las instantáneas de Spotify y los JSON son los insumos de esa versión; el flujo offline no vuelve a consultar servicios externos.
 
-4. **Añadir datos de Deezer — `scripts/deezer_metricas.R`.** Busca cada canción por título y artista principal: primero intenta una búsqueda estructurada y, si no encuentra resultados, una búsqueda más amplia. Para las coincidencias consulta el detalle de la canción y extrae popularidad, BPM, duración, si tiene letras explícitas, fecha de lanzamiento e ISRC. Guarda las respuestas en `datos/raw/deezer/` y las métricas en `datos/metricas_deezer.xlsx`; además las incorpora a `datos/canciones_con_metricas.xlsx` para producir `datos/canciones_completo.xlsx`.
+## Reproducir sin internet
 
-5. **Añadir metadatos de MusicBrainz y crear el archivo consolidado — `scripts/musicbrain_metricas.R`.** Usa el ISRC cuando está disponible para buscar la grabación; si no obtiene resultados, intenta buscar por título y artista. Recupera identificadores de MusicBrainz, país y área del artista, y géneros y etiquetas de la grabación (con los del artista como respaldo cuando faltan). Guarda las respuestas en `datos/raw/musicbrainz/` y los datos extraídos en `datos/metricas_musicbrainz.xlsx`. Finalmente une estos datos con `datos/canciones_completo.xlsx` por `id_spotify` mediante un cruce izquierdo y escribe `datos/canciones_final.xlsx`.
+El flujo de reproducción no consulta Spotify, ReccoBeats, Deezer ni MusicBrainz. Ejecuta desde la raíz del repositorio:
 
-6. **Clasificar el idioma del título — `scripts/prueba.R`.** Como paso final, lee `canciones_final.xlsx`, quita del título el texto que empieza con paréntesis o guion (por ejemplo, algunas etiquetas de edición o colaboraciones) y usa el paquete `cld2` para detectar el idioma de ese texto. Añade `idioma` con el código detectado y `es_ingles`, que vale «Sí» cuando el detector devuelve `en` y «No» en los demás casos, incluso cuando no se detecta un idioma. El script vuelve a guardar el archivo con estas columnas. Es una clasificación rápida basada únicamente en el título, no en la letra; por tanto, no confirma el idioma real de la canción.
+```sh
+Rscript scripts/reproducir_offline.R
+```
 
-Las respuestas de las API se almacenan como JSON y los scripts omiten consultas cuando ya existe el archivo en la caché correspondiente. Las APIs también se consultan con pausas y reintentos para manejar límites de uso y fallos temporales. Si falta una coincidencia o una métrica, el cruce conserva la canción y deja los datos no disponibles como valores ausentes.
+El script valida las instantáneas locales y luego reconstruye la limpieza socioeconómica, las métricas musicales, las uniones y la clasificación de idioma. Las respuestas externas necesarias ya están guardadas en `datos/raw/`; si falta una, el proceso se detiene indicando el archivo faltante en vez de intentar conectarse. `scripts/canciones_playlist.R` y `scripts/canciones_manuales.R` validan las instantáneas existentes; no vuelven a obtener canciones ni IDs.
 
-## Cómo reproducir
-Para construir el Excel de canciones, ejecutar los scripts en el orden descrito arriba, empezando por `scripts/canciones_playlist.R`; el archivo de entrada de la encuesta es `datos/respuestas_encuestas_musical2.xlsx`. La limpieza de datos socioeconómicos es un flujo separado y se realiza con `scripts/01_socio_limpieza.R`.
+Se requiere R y los paquetes `here`, `readxl`, `writexl`, `jsonlite`, `dplyr`, `purrr`, `stringr`, `tidyverse`, `lubridate` y `cld2` instalados previamente. La ejecución no instala paquetes ni requiere conexión. El flujo de canciones comienza en las instantáneas Spotify versionadas: no reconstruye esas instantáneas desde Spotify.
+
+Para generar la base por persona usada en los análisis, renderiza después `scripts/10a_personas_provisional.qmd`. Los documentos `scripts/10_bivariado.qmd`, `scripts/11_multivariado.qmd` y `scripts/12_poster.qmd` usan archivos y datos locales.

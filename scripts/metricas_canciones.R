@@ -1,10 +1,6 @@
-# Instalar dependencias si aún no las tienes:
-# install.packages(c("here", "readxl", "writexl", "httr2", "jsonlite", "dplyr", "purrr", "stringr"))
-
 library(here)
 library(readxl)
 library(writexl)
-library(httr2)
 library(jsonlite)
 library(dplyr)
 library(purrr)
@@ -13,7 +9,7 @@ library(stringr)
 # --- 1. CONFIGURACIÓN DE RUTAS CON HERE ---
 ruta_excel_entrada <- here("datos", "canciones_encuestados_spotify_completo2.xlsx")          # Ajusta al nombre de tu archivo
 ruta_excel_salida  <- here("datos", "metricas_reccobeats.xlsx")
-dir_raw            <- here("datos", "raw")
+dir_raw            <- here("datos", "raw", "reccobeats")
 
 dir.create(dir_raw, recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(ruta_excel_salida), recursive = TRUE, showWarnings = FALSE)
@@ -44,36 +40,24 @@ canciones <- read_excel(ruta_excel_entrada) |>
     nombre_archivo = make.unique(nombre_base, sep = "_")
   )
 
-# --- 3. CONSULTA A LA API DE RECCOBEATS ---
+# --- 3. LECTURA DE CACHÉ LOCAL ---
 consultar_reccobeats <- function(track_id, nombre_archivo) {
   archivo_json <- file.path(dir_raw, paste0(nombre_archivo, ".json"))
 
-  # Si el JSON ya fue descargado previamente, evita repetir la llamada
-  if (file.exists(archivo_json)) {
-    return(archivo_json)
+  if (!file.exists(archivo_json)) {
+    archivo_legado <- here("datos", "raw", paste0(nombre_archivo, ".json"))
+    if (file.exists(archivo_legado)) {
+      return(archivo_legado)
+    }
+
+    stop("No existe la caché ReccoBeats para la canción ", track_id,
+         ": ", archivo_json, call. = FALSE)
   }
-
-  req <- request("https://api.reccobeats.com/v1/audio-features") |>
-    req_url_query(ids = track_id) |>
-    # Pausa automática: máximo 2 peticiones por segundo (0.5 s entre llamadas)
-    req_throttle(rate = 2 / 1) |>
-    # Reintentos automáticos ante límites de tasa (429) o fallos temporales (5xx)
-    req_retry(
-      max_tries = 4,
-      is_transient = \(resp) resp_status(resp) %in% c(429, 500, 502, 503, 504)
-    ) |>
-    # Evita que un 404/400 detenga todo el bucle para poder guardar/registrar la respuesta
-    req_error(is_error = \(resp) FALSE)
-
-  resp <- req_perform(req)
-  cuerpo_crudo <- resp_body_string(resp)
-
-  writeLines(cuerpo_crudo, con = archivo_json, useBytes = TRUE)
 
   return(archivo_json)
 }
 
-message("Consultando ", nrow(canciones), " canciones en ReccoBeats...")
+message("Leyendo caché local de ReccoBeats para ", nrow(canciones), " canciones...")
 archivos_json <- map2_chr(
   canciones$id_spotify,
   canciones$nombre_archivo,
