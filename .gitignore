@@ -3,3 +3,9 @@ data/raw/
 consentimientos/
 .~lock*
 playlist*
+
+
+scripts/.quarto/
+*.html
+*_files/
+scripts/12_poster.typ
