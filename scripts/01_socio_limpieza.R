@@ -1,6 +1,9 @@
 library(tidyverse)
 
-raw <- read_csv("data/raw/respuestas.csv")
+raw <- readxl::read_excel(
+  here::here("datos", "respuestas_encuestas_musical2.xlsx"),
+  sheet = "Respuestas de formulario 1"
+)
 
 # Nos quedamos con las 18 primeras columnas (las socioeconómicas)
 d <- raw |>

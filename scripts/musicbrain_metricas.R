@@ -1,7 +1,6 @@
 library(here)
 library(readxl)
 library(writexl)
-library(httr2)
 library(jsonlite)
 library(dplyr)
 library(purrr)
@@ -41,48 +40,6 @@ canciones <- read_excel(ruta_excel_entrada) |>
     nombre_archivo = make.unique(nombre_base, sep = "_")
   )
 
-# --- 3. CLIENTE HTTP Y CACHÉ EN MEMORIA PARA ARTISTAS ---
-cache_artistas <- new.env(parent = emptyenv())
-
-hacer_peticion_mb <- function(url_base, query_params = list()) {
-  req <- request(url_base) |>
-    req_url_query(!!!query_params, fmt = "json") |>
-    req_user_agent("AnalisisMusicalR/1.0 (contacto@proyecto-musical.org)") |>
-    # Límite estricto de MusicBrainz: máximo 1 petición por segundo
-    req_throttle(rate = 1 / 1) |>
-    req_retry(
-      max_tries = 4,
-      is_transient = \(resp) resp_status(resp) %in% c(429, 500, 502, 503, 504)
-    ) |>
-    req_error(is_error = \(resp) FALSE)
-
-  resp <- req_perform(req)
-  list(
-    status = resp_status(resp),
-    body   = resp_body_string(resp)
-  )
-}
-
-obtener_detalle_artista_json <- function(artist_mbid) {
-  if (is.na(artist_mbid) || artist_mbid == "") return("null")
-
-  if (exists(artist_mbid, envir = cache_artistas, inherits = FALSE)) {
-    return(get(artist_mbid, envir = cache_artistas, inherits = FALSE))
-  }
-
-  res <- hacer_peticion_mb(
-    paste0("https://musicbrainz.org/ws/2/artist/", artist_mbid),
-    list(inc = "tags+genres")
-  )
-
-  if (res$status == 200) {
-    assign(artist_mbid, res$body, envir = cache_artistas)
-    return(res$body)
-  }
-
-  "null"
-}
-
 seleccionar_mejor_recording <- function(lista_recordings) {
   if (is.null(lista_recordings) || length(lista_recordings) == 0) return(NULL)
 
@@ -94,95 +51,20 @@ seleccionar_mejor_recording <- function(lista_recordings) {
   if (length(con_etiquetas) > 0) con_etiquetas[[1]] else lista_recordings[[1]]
 }
 
-# --- 4. CONSULTA A NIVEL DE CANCIÓN (ISRC -> TÍTULO Y ARTISTA) ---
-consultar_cancion_mb <- function(titulo, artista_principal, isrc, nombre_archivo) {
+# --- 4. LECTURA DE CACHÉ LOCAL ---
+leer_cache_mb <- function(titulo, artista_principal, isrc, nombre_archivo) {
   archivo_json <- file.path(dir_raw_mb, paste0(nombre_archivo, ".json"))
 
-  # Caché en disco: omite la llamada si el archivo ya existe
-  if (file.exists(archivo_json)) {
-    return(archivo_json)
+  if (!file.exists(archivo_json)) {
+    stop("No existe la caché MusicBrainz para '", titulo, "' (",
+         artista_principal, ", ISRC ", isrc, "): ", archivo_json,
+         call. = FALSE)
   }
 
-  json_recording <- NULL
-  recording_obj  <- NULL
-
-  # Paso 1A: Búsqueda directa por ISRC
-  if (!is.na(isrc) && isrc != "") {
-    res_isrc <- hacer_peticion_mb(
-      paste0("https://musicbrainz.org/ws/2/isrc/", isrc),
-      list(inc = "artists+tags+genres")
-    )
-
-    if (res_isrc$status == 200) {
-      datos_isrc <- tryCatch(fromJSON(res_isrc$body, simplifyVector = FALSE), error = function(e) NULL)
-      if (!is.null(datos_isrc$recordings) && length(datos_isrc$recordings) > 0) {
-        recording_obj  <- seleccionar_mejor_recording(datos_isrc$recordings)
-        json_recording <- res_isrc$body
-      }
-    }
-  }
-
-  # Paso 1B: Respaldo por título y artista si el ISRC es NA o no está en MusicBrainz
-  if (is.null(recording_obj) && !is.na(titulo) && titulo != "") {
-    t_limpio <- str_replace_all(titulo, '"', "")
-    a_limpio <- str_replace_all(coalesce(artista_principal, ""), '"', "")
-
-    q_estricta <- if (a_limpio != "") {
-      sprintf('recording:"%s" AND artist:"%s"', t_limpio, a_limpio)
-    } else {
-      sprintf('recording:"%s"', t_limpio)
-    }
-
-    res_busq <- hacer_peticion_mb(
-      "https://musicbrainz.org/ws/2/recording",
-      list(query = q_estricta, limit = 1)
-    )
-    datos_busq <- tryCatch(fromJSON(res_busq$body, simplifyVector = FALSE), error = function(e) NULL)
-
-    if (is.null(datos_busq$recordings) || length(datos_busq$recordings) == 0) {
-      res_busq <- hacer_peticion_mb(
-        "https://musicbrainz.org/ws/2/recording",
-        list(query = str_squish(paste(t_limpio, a_limpio)), limit = 1)
-      )
-      datos_busq <- tryCatch(fromJSON(res_busq$body, simplifyVector = FALSE), error = function(e) NULL)
-    }
-
-    if (!is.null(datos_busq$recordings) && length(datos_busq$recordings) > 0) {
-      rec_mbid <- datos_busq$recordings[[1]]$id
-      res_rec  <- hacer_peticion_mb(
-        paste0("https://musicbrainz.org/ws/2/recording/", rec_mbid),
-        list(inc = "artists+tags+genres")
-      )
-
-      if (res_rec$status == 200) {
-        json_recording <- res_rec$body
-        recording_obj  <- tryCatch(fromJSON(res_rec$body, simplifyVector = FALSE), error = function(e) NULL)
-      }
-    } else {
-      json_recording <- res_busq$body
-    }
-  }
-
-  if (is.null(json_recording)) json_recording <- "null"
-
-  # Paso 2: Extraer MBID del artista principal para traer país y géneros de respaldo
-  artist_mbid <- NA_character_
-  if (!is.null(recording_obj) && length(recording_obj$`artist-credit`) > 0) {
-    primer_credito <- recording_obj$`artist-credit`[[1]]
-    if (!is.null(primer_credito$artist$id)) {
-      artist_mbid <- as.character(primer_credito$artist$id)
-    }
-  }
-
-  json_artist <- obtener_detalle_artista_json(artist_mbid)
-
-  contenido_crudo <- sprintf('{"recording": %s, "artist": %s}', json_recording, json_artist)
-  writeLines(contenido_crudo, con = archivo_json, useBytes = TRUE)
-
-  return(archivo_json)
+  archivo_json
 }
 
-message("Consultando ", nrow(canciones), " canciones en MusicBrainz...")
+message("Leyendo caché local de MusicBrainz para ", nrow(canciones), " canciones...")
 archivos_json <- pmap_chr(
   list(
     canciones$titulo,
@@ -190,7 +72,7 @@ archivos_json <- pmap_chr(
     canciones$isrc,
     canciones$nombre_archivo
   ),
-  consultar_cancion_mb,
+  leer_cache_mb,
   .progress = TRUE
 )
 

@@ -1,7 +1,6 @@
 library(here)
 library(readxl)
 library(writexl)
-library(httr2)
 library(jsonlite)
 library(dplyr)
 library(purrr)
@@ -41,73 +40,22 @@ canciones <- read_excel(ruta_excel_entrada) |>
     nombre_archivo = make.unique(nombre_base, sep = "_")
   )
 
-# --- 3. FUNCIONES DE CONSULTA CON CONTROL DE TASA ---
-hacer_peticion_deezer <- function(url_base, query_params = list()) {
-  req <- request(url_base) |>
-    req_url_query(!!!query_params) |>
-    # Máximo 5 peticiones/segundo (respeta el límite público de 50 req / 5 s)
-    req_throttle(rate = 5 / 1) |>
-    req_retry(
-      max_tries = 4,
-      is_transient = \(resp) resp_status(resp) %in% c(429, 500, 502, 503, 504)
-    ) |>
-    req_error(is_error = \(resp) FALSE)
-
-  resp <- req_perform(req)
-  resp_body_string(resp)
-}
-
-consultar_deezer <- function(titulo, artista_principal, nombre_archivo) {
+# --- 3. LECTURA DE CACHÉ LOCAL ---
+leer_cache_deezer <- function(titulo, artista_principal, nombre_archivo) {
   archivo_json <- file.path(dir_raw_deezer, paste0(nombre_archivo, ".json"))
 
-  # Caché: si ya existe el JSON en datos/raw/deezer/, evita repetir la consulta
-  if (file.exists(archivo_json)) {
-    return(archivo_json)
+  if (!file.exists(archivo_json)) {
+    stop("No existe la caché Deezer para '", titulo, "' (",
+         artista_principal, "): ", archivo_json, call. = FALSE)
   }
 
-  # Paso 1A: Búsqueda estructurada por título y artista principal
-  q_estricta <- sprintf('track:"%s" artist:"%s"', titulo, artista_principal)
-  json_busqueda <- hacer_peticion_deezer(
-    "https://api.deezer.com/search/track",
-    list(q = q_estricta, limit = 1)
-  )
-  datos_busqueda <- tryCatch(fromJSON(json_busqueda, simplifyVector = TRUE), error = function(e) NULL)
-
-  # Paso 1B: Si no hubo coincidencia exacta, intenta búsqueda general
-  if (is.null(datos_busqueda$data) || length(datos_busqueda$data) == 0) {
-    q_amplia <- paste(titulo, artista_principal)
-    json_busqueda <- hacer_peticion_deezer(
-      "https://api.deezer.com/search/track",
-      list(q = q_amplia, limit = 1)
-    )
-    datos_busqueda <- tryCatch(fromJSON(json_busqueda, simplifyVector = TRUE), error = function(e) NULL)
-  }
-
-  # Si Deezer devuelve error de cuota (código 4 en el cuerpo JSON), no guardar caché errónea
-  if (!is.null(datos_busqueda$error)) {
-    warning("Error de API Deezer en '", titulo, "': ", datos_busqueda$error$message)
-    Sys.sleep(5)
-    return(NA_character_)
-  }
-
-  # Si no se encontró ninguna canción, guarda la respuesta vacía de búsqueda para registro
-  if (is.null(datos_busqueda$data) || length(datos_busqueda$data) == 0) {
-    writeLines(json_busqueda, con = archivo_json, useBytes = TRUE)
-    return(archivo_json)
-  }
-
-  # Paso 2: Consultar el detalle completo del track (/track/{id}) para obtener BPM, ISRC y fecha
-  deezer_id <- datos_busqueda$data$id[1]
-  json_detalle <- hacer_peticion_deezer(paste0("https://api.deezer.com/track/", deezer_id))
-
-  writeLines(json_detalle, con = archivo_json, useBytes = TRUE)
-  return(archivo_json)
+  archivo_json
 }
 
-message("Consultando ", nrow(canciones), " canciones en Deezer...")
+message("Leyendo caché local de Deezer para ", nrow(canciones), " canciones...")
 archivos_json <- pmap_chr(
   list(canciones$titulo, canciones$artista_principal, canciones$nombre_archivo),
-  consultar_deezer,
+  leer_cache_deezer,
   .progress = TRUE
 )
 
