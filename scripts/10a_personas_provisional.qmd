@@ -1,43 +1,22 @@
 ---
-title: "Tabla provisional por persona"
+title: "Base de análisis: cuestionario + tabla por persona"
 format: html
 execute:
+  echo: true
   warning: false
   message: false
 ---
 
+Une `datos/socio.csv` (cuestionario) con `datos/personas.csv` (la tabla por persona que genera `07_personas.qmd`). El resultado, `datos/provisional/base_provisional.csv`, es la base que usan `10_bivariado.qmd`, `11_multivariado.qmd` y el póster.
+
 ```{r}
-# PROVISIONAL (Persona 4): tabla por persona para ir probando el análisis.
+#| label: base
 library(tidyverse)
-library(readxl)
 library(here)
 
-socio     <- read_csv(here("datos", "socio.csv"), show_col_types = FALSE)
-canciones <- read_excel(here("datos", "canciones_final.xlsx")) |>
-  mutate(ingles = case_when(str_squish(es_ingles) == "Sí" ~ 1,
-                            str_squish(es_ingles) == "No" ~ 0,
-                            TRUE ~ NA_real_))
-
-rasgos <- c("acustica", "bailabilidad", "energia", "instrumentalidad",
-            "vivacidad", "sonoridad", "locucion", "tempo", "valencia")
-
-# Una persona = una fila. Las medias usan solo las canciones con dato.
-personas <- canciones |>
-  group_by(codigo = cod_persona) |>
-  summarise(
-    n_canciones            = n(),
-    n_canciones_con_audio  = sum(!is.na(valencia)),
-    across(all_of(rasgos),
-           list(media = \(x) mean(x, na.rm = TRUE),
-                mediana = \(x) median(x, na.rm = TRUE),
-                sd = \(x) sd(x, na.rm = TRUE),
-                iqr = \(x) IQR(x, na.rm = TRUE)),
-           .names = "{.col}_{.fn}"),
-    prop_explicita         = mean(contenido_explicito, na.rm = TRUE),
-    n_canciones_con_idioma = sum(!is.na(ingles)),
-    prop_ingles            = mean(ingles, na.rm = TRUE),
-    .groups = "drop"
-  )
+socio    <- read_csv(here("datos", "socio.csv"), show_col_types = FALSE)
+personas <- read_csv(here("datos", "personas.csv"), show_col_types = FALSE) |>
+  rename(codigo = cod_persona)
 
 base <- socio |>
   inner_join(personas, by = "codigo") |>
@@ -49,19 +28,16 @@ base <- socio |>
 
 dir.create(here("datos", "provisional"), showWarnings = FALSE, recursive = TRUE)
 write_csv(base, here("datos", "provisional", "base_provisional.csv"))
+```
 
-# Controles
+## Controles
+
+```{r}
+#| label: controles
 cat("Personas en la base:", nrow(base), "\n")
-cat("Sin canciones:", paste(setdiff(socio$codigo, personas$codigo), collapse = ", "), "\n")
-cat("Canciones sin idioma:", sum(is.na(canciones$ingles)), "de", nrow(canciones), "\n")
+cat("En el cuestionario pero sin canciones:",
+    paste(setdiff(socio$codigo, personas$codigo), collapse = ", "), "\n")
+cat("Personas con prop_ingles:", sum(!is.na(base$prop_ingles)), "\n")
 base |> filter(n_canciones_con_audio < 15 | n_canciones_con_idioma < 15) |>
   select(codigo, n_canciones, n_canciones_con_audio, n_canciones_con_idioma) |> print()
-
-# Ver la proporción de inglés por persona
-base |>
-  select(codigo, estrato, n_canciones_con_idioma, prop_ingles) |>
-  arrange(desc(prop_ingles)) |>
-  print(n = Inf)
-
-summary(base$prop_ingles)
 ```

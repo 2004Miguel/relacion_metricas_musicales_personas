@@ -30,3 +30,12 @@ Las respuestas de las API se almacenan como JSON y los scripts omiten consultas 
 
 ## Cómo reproducir
 Para construir el Excel de canciones, ejecutar los scripts en el orden descrito arriba, empezando por `scripts/canciones_playlist.R`; el archivo de entrada de la encuesta es `datos/respuestas_encuestas_musical2.xlsx`. La limpieza de datos socioeconómicos es un flujo separado y se realiza con `scripts/01_socio_limpieza.R`.
+
+**Orden de ejecución**:
+
+1. `scripts/07_personas.qmd`: tabla por persona (`datos/personas.csv`) y análisis de forma, variabilidad, origen de la lista y calidad de los datos (`docs/`). Tarda cerca de 2 minutos.
+2. `scripts/10a_personas_provisional.qmd`: une el cuestionario con la tabla por persona (`datos/provisional/base_provisional.csv`).
+3. `scripts/10_bivariado.qmd`: relaciones entre variables musicales y socioeconómicas.
+4. `scripts/11_multivariado.qmd`: PCA y agrupamiento de personas.
+5. `scripts/exportar_poster.ps1` (en PowerShell, desde la raíz: `powershell -ExecutionPolicy Bypass -File scripts/exportar_poster.ps1`): genera el póster de 90 x 120 cm en `scripts/poster_G01.pdf`.
+

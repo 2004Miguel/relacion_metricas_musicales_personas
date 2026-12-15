@@ -1,5 +1,5 @@
 ---
-title: "LA PREFERENCIA MUSICAL NO TIENE RELACIÓN "
+title: "AUSENCIA DE ASOCIACIÓN ENTRE VARIABLES SOCIODEMOGRÁFICAS USUALES Y LAS PREFERENCIAS MUSICALES"
 subtitle: "Grupo G01 ·  Lina Isabel Mejía Rivera,  Valentina Hernández Sierra, Miguel Anjel Salazar Jaramillo, Pablo José Osorio · Universidad Nacional de Colombia · Estadística Descriptiva y Análisis Exploratorio de Datos (3006927) · Semestre 2026-02"
 format:
   typst:
@@ -53,8 +53,7 @@ sp <- function(x, y) {
   t <- cor.test(d$x, d$y, method = "spearman", exact = FALSE)
   list(rho = unname(t$estimate), p = t$p.value, n = nrow(d))
 }
-fr <- function(r) sprintf("rho = %.2f, p = %s, n = %d", r$rho,
-                          ifelse(r$p < .001, "< 0,001", sprintf("%.2f", r$p)), r$n)
+fr <- function(r) sprintf("rho = %s, n = %d", sub("\\.", ",", sprintf("%.2f", r$rho)), r$n)
 ff <- function(x, d = 2) format(round(x, d), decimal.mark = ",")
 
 # --- resultados (todo se calcula aquí para que el póster sea reproducible) ---
@@ -97,24 +96,25 @@ vp <- pca$sdev^2 / sum(pca$sdev^2)
 
 # Preguntas
 
-**Pregunta general.** ¿Hay alguna relación entre el nivel socioeconómico y la preferencia por la música en inglés?
+**Pregunta general.** ¿Hay una asociación entre el nivel socioeconómico y la preferencia por la música Anglo (en inglés)?
 
 **Preguntas específicas**
 
 1. ¿Es válido afirmar que los jóvenes presentan menor nivel de valencia (alegría) a partir de sus elecciones musicales?
-2. ¿Existe asociación entre el nivel de actividad física y la bailabilidad de la música que se escucha?
-3. ¿Las personas con más horas de estudio o trabajo escuchan música más instrumental?
+2. ¿Existe asociación entre el nivel de actividad física y la bailabilidad medida apartir de las preferencias musicales?
+3. ¿Las personas que dedican más horas a estudiar o trabajar tienen predilección por música instrumental?
 
 
 # Selección de la muestra
 
-*Método de Selección* Muestreo por conveniencia. Las personas seleccionadas para participar en esta actividad, se contactaron vía WhatsApp, dónde el principal criterio fue ser conocido por el encuestador y que los participantes cubrieran un amplio rango de edad.
+*Método de Selección:* Muestreo por conveniencia. Las personas seleccionadas para participar de la encuesta se contactaron vía WhatsApp, el criterio de acceso fue ser conocido de algún miembro del grupo, además se controló que los participantes cubrieran un amplio rango de edad.
 
-*Sesgos posibles:* Predomino de personas de Medellín y su área metropolitana, y pocos datos en los estratos 5 y 6. 
+*Sesgos posibles:* Predomino de personas de Medellín y su área metropolitana, y pocos datos provenientes de los estratos 5 y 6. 
 
-Se obtuvo información de 32 personas (no aleatoria) quienes diligenciaron un formulario de Google Forms, de manera anónima; `r n_spotify` entregaron su lista de Spotify y `r n_decl` declararon sus 30 canciones favoritas,  manualmente. Además, 3 individuos fueron excluidos porque sus playlist estaban privadas. `r n_unal` son estudiantes de la UNAL y `r n_menores` son menores de edad; las edades cubren un rango entre `r min(base$edad)` y `r max(base$edad)` años.
 
-# Datos y métodos
+La muestra, no aleatoria, quedó integrada por 32 personas a quienes se les aplicó una encuesta a través de un formulario de Google Forms de manera anónima; 20 individuos entregaron su lista de Spotify y 9 aportaron sus 30 canciones favoritas manualmente. Tres individuos fueron excluidos debido a que sus playlist no fueron accesibles al ser privadas. Finalmente, la muestra quedó integrada por 29 personas, 3 son estudiantes de la UNAL y 7 son menores de edad, las edades cubren un amplio rango entre 8 y 59 años.
+
+# Descripción de variables y métodos
 
 **Variables sociodemográficas** 
 
@@ -126,20 +126,19 @@ Se obtuvo información de 32 personas (no aleatoria) quienes diligenciaron un fo
 #let f(n, tp, m) = (text(size: 0.9em, raw(n)), tp, m)
 #table(columns: (8.4cm, 3.1cm, 1fr), stroke: (x, y) => (bottom: 0.4pt + rgb("#cfe5d8")),
   inset: (x: 6pt, y: 3pt), align: left + horizon,
-  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Métrica*]),
+  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Descripción/Métrica*]),
   g[Demográficas],
   ..f("edad", "Discreta", "Años cumplidos"),
   ..f("sexo", "Nominal", "Mujer, Hombre, Prefiere no responder"),
   ..f("zona", "Nominal", "Urbana, Rural"),
   ..f("municipio", "Nominal", "Municipio de residencia"),
-  ..f("menor18", "Binaria", "Verdadero si es menor de 18 años"),
   g[Socioeconómicas],
   ..f("estrato", "Ordinal", "1 a 6 (estrato de la vivienda)"),
   ..f("ingreso_smmlv", "Ordinal", "Rangos de salarios mínimos: <1, 1–2, 2–4, 4–6, >6"),
   ..f("nivel_educativo", "Ordinal", "Primaria a Posgrado (más alto alcanzado o en curso)"),
   ..f("nivel_educativo_padres", "Ordinal", "Primaria a Posgrado (el más alto entre madre y padre)"),
   ..f("ocupacion", "Nominal", "Estudia, Empleado, Independiente, Hogar, Desempleado, Pensionado"),
-  ..f("unal", "Binaria", "Sí / No es estudiante de la UNAL"),
+  ..f("EstudianteUNAL", "Binaria", "Sí / No es estudiante de la UNAL"),
   g[Hábitos e idioma],
   ..f("dias_actividad_fisica", "Discreta", "Días por semana (0 a 7)"),
   ..f("horas_estudio_trabajo_sem", "Discreta", "Horas por semana"),
@@ -160,7 +159,7 @@ Se obtuvo información de 32 personas (no aleatoria) quienes diligenciaron un fo
 #let f(n, tp, m) = (text(size: 0.9em, raw(n)), tp, m)
 #table(columns: (8.4cm, 3.1cm, 1fr), stroke: (x, y) => (bottom: 0.4pt + rgb("#cfe5d8")),
   inset: (x: 6pt, y: 3pt), align: left + horizon,
-  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Métrica*]),
+  table.header(table.cell(fill: rgb("#e8f5ee"))[*Variable*], table.cell(fill: rgb("#e8f5ee"))[*Tipo*], table.cell(fill: rgb("#e8f5ee"))[*Descripción/Métrica*]),
   g[Identificación],
   ..f("cod_persona, posicion, titulo, artista", "Texto", "Persona, lugar en su lista, título y artista"),
   ..f("id_spotify, isrc, mbid_cancion, mbid_artista", "Código", "Identificadores de la canción y del artista"),
@@ -189,16 +188,11 @@ Se obtuvo información de 32 personas (no aleatoria) quienes diligenciaron un fo
 ]
 ```
 
-```{=typst}
-#colbreak()
-```
-
-
 # Resultados
 
 ```{r}
 #| label: fig-estrato
-#| fig-cap: !expr 'sprintf("El estrato no distingue cuánta música en inglés se escucha (%s).", fr(r1))'
+#| fig-cap: !expr 'sprintf("No hay tendencia entre el estrato y la proporción de música Anglo.", fr(r1))'
 #| fig-width: 9
 #| fig-height: 5.4
 ggplot(base, aes(grupo_estrato, prop_ingles)) +
@@ -234,7 +228,7 @@ ggplot(base, aes(dias_actividad_fisica, bailabilidad_media)) +
 
 ```{r}
 #| label: fig-horas
-#| fig-cap: !expr 'sprintf("Quienes estudian o trabajan más horas escuchan música más instrumental (%s).", fr(r4))'
+#| fig-cap: !expr 'sprintf("Hay bajos niveles de instrumentalidad (probabilidad que una pista no contenga voces), sin importar las horas de estudio/trabajo. Escasa preferencia por música instrumental. ", fr(r4))'
 #| fig-width: 9
 #| fig-height: 5.4
 ggplot(base, aes(horas_estudio_trabajo_sem, instrumentalidad_media)) +
@@ -247,7 +241,7 @@ ggplot(base, aes(horas_estudio_trabajo_sem, instrumentalidad_media)) +
 
 ```{r}
 #| label: fig-pca
-#| fig-cap: !expr 'sprintf("Los dos primeros componentes explican el %.0f %% de la variación en los rasgos musicales de las personas.", 100 * sum(vp[1:2]))'
+#| fig-cap: !expr 'sprintf("Los dos primeros componentes explican el %.0f %% de la variación en los rasgos musicales de las personas. La primera componente contrapone música acustica vs energía-sonoridad. La segunda componente intenta contrastar música ritmica (arriba) y música bailable-con letra (abajo). ", 100 * sum(vp[1:2]))'
 #| fig-width: 9
 #| fig-height: 5.8
 cargas <- as_tibble(pca$rotation[, 1:2], rownames = "rasgo") |>
@@ -266,26 +260,20 @@ ggplot(scores, aes(PC1, PC2)) +
        x = sprintf("PC1 (%.0f %%)", 100 * vp[1]), y = sprintf("PC2 (%.0f %%)", 100 * vp[2]))
 ```
 
-```{=typst}
-#colbreak()
-```
-
 # Hallazgos principales
 
-- **Música en inglés y nivel socioeconómico:** no hay asociación apreciable con el estrato (`r fr(r1)`) ni con el nivel de inglés autodeclarado (`r fr(r1b)`).
-- **Estudio o trabajo e instrumentalidad:** la única relación que supera el umbral (`r fr(r4)`). Se mantiene al controlar la edad (correlación parcial = `r ff(parcial)`; la edad se asocia débilmente con las horas, `r fr(r_edad_horas)`).
-- **Edad y valencia:** relación débil y no concluyente (`r fr(r2)`).
-- **Actividad física y bailabilidad:** sin relación clara (`r fr(r3)`).
-
-**Una persona fuera del patrón.** `r atipico$codigo` (`r atipico$edad` años, `r atipico$horas_estudio_trabajo_sem` horas semanales de estudio o trabajo, instrumentalidad media de `r ff(atipico$instrumentalidad_media)`) es la que más se aleja de la tendencia de la @fig-horas.
+- **Música en inglés y nivel socioeconómico:** No se observó asociación apreciable con el estrato (`r fr(r1)`) ni con el nivel de inglés autodeclarado (`r fr(r1b)`). *Ver figura 1.*
+- **Estudio o trabajo e instrumentalidad:** Sin importar la cantidad de horas estudiando o trabajando, se prefiere la música con mayor presencia de voz. *Ver figura 4*
+- **Edad y valencia:** Relación débil, no concluyente (`r fr(r2)`). *Ver figura 2*
+- **Actividad física y bailabilidad:** Sin importar la cantidad de actividad física, los niveles de bailabilidad son altos, preferencia por ritmos más bailables. *Ver figura 3*
 
 # Limitaciones
 
-La muestra es pequeña (`r n_pers` personas) y no aleatoria, por lo que no generaliza. Se hicieron varias pruebas, y alguna puede salir significativa por azar: el resultado de las horas de estudio es una pista exploratoria y no un hallazgo firme. Las métricas son de ReccoBeats, no de Spotify, y las canciones sin ellas (`r ff(100 - pct_audio, 0)` %) pudieron no faltar al azar. Las listas de Spotify (comportamiento reciente) y las declaradas (recuerdo y preferencia) no son equivalentes.
+La muestra es pequeña (`r n_pers` personas) y no aleatoria, por lo que los resultados no son concluyentes. Las métricas son de ReccoBeats, no de Spotify, y las canciones sin ellas (`r ff(100 - pct_audio, 0)` %) no contribuyeron al análisis. Las listas de Spotify (comportamiento reciente) y las declaradas manualmente (recuerdo y preferencia) no son equivalentes.
 
 # Pregunta abierta
 
-¿Se mantendría la relación entre las horas de estudio o trabajo y la música instrumental en una muestra más grande y aleatoria, y la explicaría el uso que se da a la música mientras se estudia?
+¿Se podría detectar, con una muestra más grande, relaciones entre variables sociodemográficas usuales y las preferencias musicales al segmentar los análisis por rango de edad?
 
 # Repositorio
 
