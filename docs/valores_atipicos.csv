@@ -1,0 +1,407 @@
+nivel,cod_persona,titulo,artista,rasgo,valor,moderado,extremo
+cancion,G01-P05,Canon in D,Johann Pachelbel,bailabilidad,0.123,TRUE,FALSE
+cancion,G01-P16,Baile inolvidable,bad Buny,bailabilidad,0.168,TRUE,FALSE
+cancion,G01-P17,Give me a sign,Breaking Benjamin,bailabilidad,0.196,TRUE,FALSE
+cancion,G01-P17,Sempre sempre,Il divo,bailabilidad,0.132,TRUE,FALSE
+cancion,G01-P17,Dentro un altro si,Il divo,bailabilidad,0.129,TRUE,FALSE
+cancion,G01-P20,Fix You,Coldplay,bailabilidad,0.209,TRUE,FALSE
+cancion,G01-P25,I'm Not A Vampire,Falling In Reverse,bailabilidad,0.235,TRUE,FALSE
+cancion,G01-P28,Fix You,Coldplay,bailabilidad,0.209,TRUE,FALSE
+cancion,G01-P05,Canon in D,Johann Pachelbel,energia,0.15,TRUE,FALSE
+cancion,G01-P05,Asturias (Leyenda),Isaac Albéniz,energia,0.0863,TRUE,FALSE
+cancion,G01-P05,Clair de Lune,Claude Debussy,energia,0.00532,TRUE,FALSE
+cancion,G01-P05,Asturias / Capricho Árabe,Francisco Tárrega,energia,0.0419,TRUE,FALSE
+cancion,G01-P13,She's Out of My Life,Michael Jackson,energia,0.0348,TRUE,FALSE
+cancion,G01-P16,Baile inolvidable,bad Buny,energia,0.00332,TRUE,FALSE
+cancion,G01-P30,My One And Only Love (feat. Natália Lafourcade & Silvana Estrada),"Mon Laferte, Natalia Lafourcade, Silvana Estrada",energia,0.14,TRUE,FALSE
+cancion,G01-P30,Mi Hombre,Mon Laferte,energia,0.121,TRUE,FALSE
+cancion,G01-P01,Eso Está Muy Jazzudo,Oblivion's Mighty Trash,instrumentalidad,0.1,TRUE,TRUE
+cancion,G01-P01,WHERE SHE GOES,Bad Bunny,instrumentalidad,0.629,TRUE,TRUE
+cancion,G01-P01,E$Traño Jardin,"Doble Porcion, Métricas Frías, Mañas Ru-Fino, Gordo Sarkasmus",instrumentalidad,0.00191,TRUE,TRUE
+cancion,G01-P01,Bastian Laurent,Oblivion's Mighty Trash,instrumentalidad,0.0264,TRUE,TRUE
+cancion,G01-P02,Lluvia Con Nieve,Cali Flow Latino,instrumentalidad,0.00876,TRUE,TRUE
+cancion,G01-P02,Noches de Ilusión,Joe Arroyo,instrumentalidad,0.00112,TRUE,TRUE
+cancion,G01-P02,Si Pudiera / Vuelve a Mi,La Cosa Nostra,instrumentalidad,0.0355,TRUE,TRUE
+cancion,G01-P02,Sarà Perché Ti Amo - Milan TikTok Edit,DJ Redblack,instrumentalidad,0.964,TRUE,TRUE
+cancion,G01-P02,LAMBADA (AFRO),Yas Cepeda,instrumentalidad,0.0155,TRUE,TRUE
+cancion,G01-P02,De Música Ligera - Remasterizado 2007,Soda Stereo,instrumentalidad,0.557,TRUE,TRUE
+cancion,G01-P02,Love Is in the Air,"Milk & Sugar, John Paul Young",instrumentalidad,0.0169,TRUE,TRUE
+cancion,G01-P02,Como Decir T.Q.,Los Fantasmas del Caribe,instrumentalidad,0.404,TRUE,TRUE
+cancion,G01-P03,mi conquista mayor,charanga orquesta,instrumentalidad,0.00109,TRUE,TRUE
+cancion,G01-P03,la ventanita,sergio vargas,instrumentalidad,0.00766,TRUE,TRUE
+cancion,G01-P03,te extraño,bananas,instrumentalidad,0.0041,TRUE,TRUE
+cancion,G01-P04,Chaleco,edye palmieri,instrumentalidad,0.0638,TRUE,TRUE
+cancion,G01-P04,Prende el fogón,Tito Gómez,instrumentalidad,0.0637,TRUE,TRUE
+cancion,G01-P04,Mambo monbo,Belmonte,instrumentalidad,0.858,TRUE,TRUE
+cancion,G01-P04,Negrita,la unión,instrumentalidad,0.0109,TRUE,TRUE
+cancion,G01-P04,Tren al sur,los prisioneros,instrumentalidad,0.00673,TRUE,TRUE
+cancion,G01-P04,Amor y control,Rubén Blades,instrumentalidad,0.0104,TRUE,TRUE
+cancion,G01-P05,Canon in D,Johann Pachelbel,instrumentalidad,0.913,TRUE,TRUE
+cancion,G01-P05,Para Elisa,Ludwig van Beethoven,instrumentalidad,0.902,TRUE,TRUE
+cancion,G01-P05,Highway Star,Deep Purple,instrumentalidad,0.0336,TRUE,TRUE
+cancion,G01-P05,Asturias (Leyenda),Isaac Albéniz,instrumentalidad,0.932,TRUE,TRUE
+cancion,G01-P05,Silhouette - KANA,BOON,instrumentalidad,0.14,TRUE,TRUE
+cancion,G01-P05,Clair de Lune,Claude Debussy,instrumentalidad,0.912,TRUE,TRUE
+cancion,G01-P05,Stairway to Heaven,Led Zeppelin,instrumentalidad,0.0032,TRUE,TRUE
+cancion,G01-P05,Hungarian Rhapsody No. 2,Franz Liszt,instrumentalidad,0.887,TRUE,TRUE
+cancion,G01-P05,Asturias / Capricho Árabe,Francisco Tárrega,instrumentalidad,0.918,TRUE,TRUE
+cancion,G01-P05,Sparkle (movie ver.),RADWIMPS,instrumentalidad,0.00784,TRUE,TRUE
+cancion,G01-P06,badwine,Feid,instrumentalidad,0.0081,TRUE,TRUE
+cancion,G01-P06,CUIDAO POR AHÍ,"J Balvin, Bad Bunny",instrumentalidad,0.00245,TRUE,TRUE
+cancion,G01-P06,PE$O,"Caleb Calloway, Cloonee, Alvaro Diaz",instrumentalidad,0.00901,TRUE,TRUE
+cancion,G01-P06,+1,rusowsky,instrumentalidad,0.817,TRUE,TRUE
+cancion,G01-P06,CAZADORES,"Rauw Alejandro, Arcángel",instrumentalidad,0.00194,TRUE,TRUE
+cancion,G01-P06,FERXXO VI,Feid,instrumentalidad,0.00143,TRUE,TRUE
+cancion,G01-P07,Jóvenes Millonarios,"Eladio Carrion, Myke Towers",instrumentalidad,0.00236,TRUE,TRUE
+cancion,G01-P07,Matricula,"Dei V, Chris Jedi, Gaby Music",instrumentalidad,0.0617,TRUE,TRUE
+cancion,G01-P08,E$Traño Jardin,"Doble Porcion, Métricas Frías, Mañas Ru-Fino, Gordo Sarkasmus",instrumentalidad,0.00191,TRUE,TRUE
+cancion,G01-P08,Sinseerly Yours,"Thee Sinseers, Joey Quiñones",instrumentalidad,0.00301,TRUE,TRUE
+cancion,G01-P08,Ana Mile,Grupo Niche,instrumentalidad,0.0232,TRUE,TRUE
+cancion,G01-P08,Esperandote,Isla Bonita,instrumentalidad,0.00283,TRUE,TRUE
+cancion,G01-P09,Vacile,Yan Block,instrumentalidad,0.0207,TRUE,TRUE
+cancion,G01-P09,Mastercard,Yan Block,instrumentalidad,0.436,TRUE,TRUE
+cancion,G01-P09,Religión,Yan Block,instrumentalidad,0.13,TRUE,TRUE
+cancion,G01-P09,Obligao,Luigi 21 Plus,instrumentalidad,0.0662,TRUE,TRUE
+cancion,G01-P09,SUERTE,"Yan Block, RaiNao, Slow Jamz",instrumentalidad,0.00722,TRUE,TRUE
+cancion,G01-P10,Goodbye,"Apparat, Soap&Skin",instrumentalidad,0.593,TRUE,TRUE
+cancion,G01-P10,Beretta (De Los Cerros La Escuela),El De Las R's,instrumentalidad,0.797,TRUE,TRUE
+cancion,G01-P12,Leave Me Like This,"Skrillex, Bobby Raps",instrumentalidad,0.604,TRUE,TRUE
+cancion,G01-P12,Inhale Exhale,"Skrillex, Aluna, Kito",instrumentalidad,0.0102,TRUE,TRUE
+cancion,G01-P12,Feed The Machine,No Connection,instrumentalidad,0.473,TRUE,TRUE
+cancion,G01-P12,Hang 'Em High,A Static Lullaby,instrumentalidad,0.00156,TRUE,TRUE
+cancion,G01-P12,Uprising,Muse,instrumentalidad,0.064,TRUE,TRUE
+cancion,G01-P12,SKIN TO BONE,Linkin Park,instrumentalidad,0.0777,TRUE,TRUE
+cancion,G01-P12,Some Chords,deadmau5,instrumentalidad,0.537,TRUE,TRUE
+cancion,G01-P12,Billie Jean,Michael Jackson,instrumentalidad,0.00253,TRUE,TRUE
+cancion,G01-P12,Indestructible,Disturbed,instrumentalidad,0.124,TRUE,TRUE
+cancion,G01-P13,The Less I Know The Better,Tame Impala,instrumentalidad,0.00678,TRUE,TRUE
+cancion,G01-P13,Remember the Time,Michael Jackson,instrumentalidad,0.00224,TRUE,TRUE
+cancion,G01-P13,Shape Of My Heart,Sting,instrumentalidad,0.00107,TRUE,TRUE
+cancion,G01-P13,Bad - 2012 Remaster,Michael Jackson,instrumentalidad,0.423,TRUE,TRUE
+cancion,G01-P13,Human Nature,Michael Jackson,instrumentalidad,0.00565,TRUE,TRUE
+cancion,G01-P13,Pumped Up Kicks,Foster The People,instrumentalidad,0.115,TRUE,TRUE
+cancion,G01-P13,I Will Survive,Gloria Gaynor,instrumentalidad,0.00262,TRUE,TRUE
+cancion,G01-P13,Celebration,Kool & The Gang,instrumentalidad,0.0483,TRUE,TRUE
+cancion,G01-P13,Forever Young,Alphaville,instrumentalidad,0.00227,TRUE,TRUE
+cancion,G01-P14,El marrano,Los de Yolombó,instrumentalidad,0.00206,TRUE,TRUE
+cancion,G01-P14,Chess,Joyful,instrumentalidad,0.828,TRUE,TRUE
+cancion,G01-P14,Amor de primavera,Chaney,instrumentalidad,0.00956,TRUE,TRUE
+cancion,G01-P14,Amor y control,Rubén Blades,instrumentalidad,0.0104,TRUE,TRUE
+cancion,G01-P15,Dulce introducción al caos,Extremoduro,instrumentalidad,0.264,TRUE,TRUE
+cancion,G01-P15,Primer movimiento: El sueño,Extremoduro,instrumentalidad,0.0295,TRUE,TRUE
+cancion,G01-P15,Segundo movimiento: Lo de fuera,Extremoduro,instrumentalidad,0.11,TRUE,TRUE
+cancion,G01-P15,Tercer movimiento: Lo de dentro,Extremoduro,instrumentalidad,0.0175,TRUE,TRUE
+cancion,G01-P15,Cuarto movimiento: La realidad,Extremoduro,instrumentalidad,0.165,TRUE,TRUE
+cancion,G01-P15,Coda flamenca (Otra realidad),Extremoduro,instrumentalidad,0.0111,TRUE,TRUE
+cancion,G01-P15,Arrebato,Extremoduro,instrumentalidad,0.0451,TRUE,TRUE
+cancion,G01-P15,Desarraigo,Extremoduro,instrumentalidad,0.399,TRUE,TRUE
+cancion,G01-P15,Mi espíritu imperecedero,Extremoduro,instrumentalidad,0.00156,TRUE,TRUE
+cancion,G01-P15,Otra inútil canción para la paz,Extremoduro,instrumentalidad,0.722,TRUE,TRUE
+cancion,G01-P15,Si te vas...,Extremoduro,instrumentalidad,0.0215,TRUE,TRUE
+cancion,G01-P15,Tango suicida,Extremoduro,instrumentalidad,0.0718,TRUE,TRUE
+cancion,G01-P15,Calle esperanza s/n,Extremoduro,instrumentalidad,0.562,TRUE,TRUE
+cancion,G01-P15,the strokes,the adults are talking,instrumentalidad,0.106,TRUE,TRUE
+cancion,G01-P15,sales,Chinese new year,instrumentalidad,0.232,TRUE,TRUE
+cancion,G01-P15,hasta que llegue la muerte,depresión sonora,instrumentalidad,0.878,TRUE,TRUE
+cancion,G01-P16,Eres cafetacuba,NA,instrumentalidad,0.0136,TRUE,TRUE
+cancion,G01-P16,Caribbean blue,enya,instrumentalidad,0.958,TRUE,TRUE
+cancion,G01-P16,La tormenta de arena,dorian,instrumentalidad,0.00133,TRUE,TRUE
+cancion,G01-P16,Alejandro,lady gaga,instrumentalidad,0.00155,TRUE,TRUE
+cancion,G01-P16,Baile inolvidable,bad Buny,instrumentalidad,0.79,TRUE,TRUE
+cancion,G01-P16,Drácula,caribbean blue,instrumentalidad,0.958,TRUE,TRUE
+cancion,G01-P17,Forget it,Breaking Benjamin,instrumentalidad,0.00606,TRUE,TRUE
+cancion,G01-P17,You,Breaking Benjamin,instrumentalidad,0.624,TRUE,TRUE
+cancion,G01-P17,The diary of Jane,Breaking Benjamin,instrumentalidad,0.0387,TRUE,TRUE
+cancion,G01-P17,Senza parole,Il divo,instrumentalidad,0.0992,TRUE,TRUE
+cancion,G01-P17,Caruso,Il divo,instrumentalidad,0.00163,TRUE,TRUE
+cancion,G01-P17,Dentro un altro si,Il divo,instrumentalidad,0.052,TRUE,TRUE
+cancion,G01-P18,Diosa,Myke Towers,instrumentalidad,0.00603,TRUE,TRUE
+cancion,G01-P18,Otro Atardecer,"Bad Bunny, The Marías",instrumentalidad,0.00139,TRUE,TRUE
+cancion,G01-P19,orióN,"Boza, ELENA ROSE",instrumentalidad,0.00249,TRUE,TRUE
+cancion,G01-P19,True,Spandau Ballet,instrumentalidad,0.223,TRUE,TRUE
+cancion,G01-P19,Voyage voyage,Desireless,instrumentalidad,0.00696,TRUE,TRUE
+cancion,G01-P19,Labios Rotos - En Vivo Desde México / 2010,Zoé,instrumentalidad,0.00292,TRUE,TRUE
+cancion,G01-P19,Brillas,León Larregui,instrumentalidad,0.00103,TRUE,TRUE
+cancion,G01-P19,Hung Up,Madonna,instrumentalidad,0.161,TRUE,TRUE
+cancion,G01-P19,No 1 Hit Medley,Modern Talking,instrumentalidad,0.0105,TRUE,TRUE
+cancion,G01-P19,i'm yours sped up,Isabel LaRosa,instrumentalidad,0.00308,TRUE,TRUE
+cancion,G01-P19,Wicked Game,Chris Isaak,instrumentalidad,0.00837,TRUE,TRUE
+cancion,G01-P19,I Could Fall In Love,Selena,instrumentalidad,0.00556,TRUE,TRUE
+cancion,G01-P19,Passionfruit,Drake,instrumentalidad,0.085,TRUE,TRUE
+cancion,G01-P20,Fix You,Coldplay,instrumentalidad,0.00196,TRUE,TRUE
+cancion,G01-P20,El Amor De Mi Sabana,"Peter Manjarrés, Sergio Luis Rodríguez",instrumentalidad,0.00395,TRUE,TRUE
+cancion,G01-P20,La Noche Mas Linda,Adalberto Santiago,instrumentalidad,0.0635,TRUE,TRUE
+cancion,G01-P20,La promesa,Melendi,instrumentalidad,0.00839,TRUE,TRUE
+cancion,G01-P20,Abusadora,Oro Solido,instrumentalidad,0.00155,TRUE,TRUE
+cancion,G01-P20,There She Goes,The La's,instrumentalidad,0.743,TRUE,TRUE
+cancion,G01-P20,Cleopatra (Como Ana Y Kc),SnippeCT,instrumentalidad,0.00119,TRUE,TRUE
+cancion,G01-P22,Milkshake 20 - Alex Wann Remix,"Kelis, Alex Wann",instrumentalidad,0.929,TRUE,TRUE
+cancion,G01-P22,Dope Dance,"Tripolism, Nandu, Radeckt",instrumentalidad,0.351,TRUE,TRUE
+cancion,G01-P22,Paradise - Radio Edit,"Andrew Dum, Alina Eremia, Café del Mundo",instrumentalidad,0.553,TRUE,TRUE
+cancion,G01-P22,Alegria,"ARYMÉ, OSFUR",instrumentalidad,0.946,TRUE,TRUE
+cancion,G01-P22,Famax,RAFFA GUIDO,instrumentalidad,0.919,TRUE,TRUE
+cancion,G01-P22,Gorah,"Nitefreak, Emmanuel Jal",instrumentalidad,0.885,TRUE,TRUE
+cancion,G01-P22,Last Decision,Nicolas Taboada,instrumentalidad,0.894,TRUE,TRUE
+cancion,G01-P22,Dudadu Flip,"Goldcher, Irina Rimes",instrumentalidad,0.49,TRUE,TRUE
+cancion,G01-P22,Sandstorm,Darude,instrumentalidad,0.985,TRUE,TRUE
+cancion,G01-P22,Touch Me (Radio Edit) [feat. Cassandra],"Rui Da Silva, Cassandra",instrumentalidad,0.227,TRUE,TRUE
+cancion,G01-P22,Macao - Calussa Radio Remix,"Pato's Groove, Calussa",instrumentalidad,0.0809,TRUE,TRUE
+cancion,G01-P23,Caliente,Cheka,instrumentalidad,0.0563,TRUE,TRUE
+cancion,G01-P23,Dile a Tu Amiga,Dalmata,instrumentalidad,0.00381,TRUE,TRUE
+cancion,G01-P23,Obligao,Luigi 21 Plus,instrumentalidad,0.0662,TRUE,TRUE
+cancion,G01-P23,Wiki Wiki,Yaviah,instrumentalidad,0.00672,TRUE,TRUE
+cancion,G01-P24,Heaven,Avicii,instrumentalidad,0.00982,TRUE,TRUE
+cancion,G01-P24,La Despedida,Daddy Yankee,instrumentalidad,0.0546,TRUE,TRUE
+cancion,G01-P24,"Quevedo: Bzrp Music Sessions, Vol. 52/66","Bizarrap, Quevedo",instrumentalidad,0.033,TRUE,TRUE
+cancion,G01-P24,Levels - Radio Edit,Avicii,instrumentalidad,0.828,TRUE,TRUE
+cancion,G01-P24,Titanium (feat. Sia),"David Guetta, Sia",instrumentalidad,0.15,TRUE,TRUE
+cancion,G01-P24,We Found Love,"Rihanna, Calvin Harris",instrumentalidad,0.00141,TRUE,TRUE
+cancion,G01-P24,Zion y Lennox,Zion & Lennox,instrumentalidad,0.00272,TRUE,TRUE
+cancion,G01-P24,Komodo,Mauro Picotto,instrumentalidad,0.61,TRUE,TRUE
+cancion,G01-P25,soñando despierta,"iza tkm, Berdu",instrumentalidad,0.523,TRUE,TRUE
+cancion,G01-P25,Huracán,Airbag,instrumentalidad,0.765,TRUE,TRUE
+cancion,G01-P25,Knockin' On Heaven's Door,Guns N' Roses,instrumentalidad,0.00451,TRUE,TRUE
+cancion,G01-P25,dormiré sin ti,iza tkm,instrumentalidad,0.146,TRUE,TRUE
+cancion,G01-P25,Somebody Save Me,Cinderella,instrumentalidad,0.00333,TRUE,TRUE
+cancion,G01-P25,Nobody's Fool,Cinderella,instrumentalidad,0.00284,TRUE,TRUE
+cancion,G01-P25,Looks That Kill,Mötley Crüe,instrumentalidad,0.00631,TRUE,TRUE
+cancion,G01-P25,Dr. Feelgood,Mötley Crüe,instrumentalidad,0.0118,TRUE,TRUE
+cancion,G01-P25,Tortura,Kenia Os,instrumentalidad,0.00607,TRUE,TRUE
+cancion,G01-P26,De música ligera,Soda estéreo,instrumentalidad,0.15,TRUE,TRUE
+cancion,G01-P26,Human Nature,Michael Jackson,instrumentalidad,0.00565,TRUE,TRUE
+cancion,G01-P26,Rolling in the deep,Adelle,instrumentalidad,0.947,TRUE,TRUE
+cancion,G01-P26,Clocks,Cold play,instrumentalidad,0.0115,TRUE,TRUE
+cancion,G01-P26,Wake me up,Avicci,instrumentalidad,0.0012,TRUE,TRUE
+cancion,G01-P26,No podrás,Cristian Castro,instrumentalidad,0.00238,TRUE,TRUE
+cancion,G01-P27,LA NOCHE ENTERA,"Big Soto, COSMIC KID",instrumentalidad,9.02e-4,TRUE,TRUE
+cancion,G01-P27,LA NOCHE ENTERA,"Big Soto, COSMIC KID",instrumentalidad,9.02e-4,TRUE,TRUE
+cancion,G01-P27,Congratulations (feat. Bilal),"Mac Miller, Bilal",instrumentalidad,0.00155,TRUE,TRUE
+cancion,G01-P28,Fix You,Coldplay,instrumentalidad,0.00196,TRUE,TRUE
+cancion,G01-P28,El Amor De Mi Sabana,"Peter Manjarrés, Sergio Luis Rodríguez",instrumentalidad,0.00395,TRUE,TRUE
+cancion,G01-P28,La Noche Mas Linda,Adalberto Santiago,instrumentalidad,0.0635,TRUE,TRUE
+cancion,G01-P28,La promesa,Melendi,instrumentalidad,0.00839,TRUE,TRUE
+cancion,G01-P28,Abusadora,Oro Solido,instrumentalidad,0.00155,TRUE,TRUE
+cancion,G01-P28,There She Goes,The La's,instrumentalidad,0.743,TRUE,TRUE
+cancion,G01-P28,Cleopatra (Como Ana Y Kc),SnippeCT,instrumentalidad,0.00119,TRUE,TRUE
+cancion,G01-P29,Chop Suey!,System Of A Down,instrumentalidad,0.0015,TRUE,TRUE
+cancion,G01-P29,Toxicity,System Of A Down,instrumentalidad,0.00249,TRUE,TRUE
+cancion,G01-P30,Fame is a Gun,Addison Rae,instrumentalidad,0.00109,TRUE,TRUE
+cancion,G01-P30,Sunsetz,Cigarettes After Sex,instrumentalidad,0.798,TRUE,TRUE
+cancion,G01-P30,K.,Cigarettes After Sex,instrumentalidad,0.819,TRUE,TRUE
+cancion,G01-P32,Un verano en nueva york,gran combo,instrumentalidad,0.122,TRUE,TRUE
+cancion,G01-P32,Ana milé,grupo niche,instrumentalidad,0.0232,TRUE,TRUE
+cancion,G01-P32,Tihuanaco,Alfredo Linares,instrumentalidad,0.719,TRUE,TRUE
+cancion,G01-P32,Mi morena,hermanos lebrón,instrumentalidad,0.248,TRUE,TRUE
+cancion,G01-P32,Lluvia con nieve,mon rivera,instrumentalidad,0.35,TRUE,TRUE
+cancion,G01-P32,Baho kende,gran combo,instrumentalidad,0.137,TRUE,TRUE
+cancion,G01-P01,El Propio,"El Arkeologo, Gambeta",instrumentalidad,6.87e-4,TRUE,FALSE
+cancion,G01-P02,Un hombre busca un mujer,Jossie Esteban,instrumentalidad,6.39e-4,TRUE,FALSE
+cancion,G01-P04,Lamento boliviano,enanitos verdes,instrumentalidad,6.22e-4,TRUE,FALSE
+cancion,G01-P06,Easy,JHAYCO,instrumentalidad,7.02e-4,TRUE,FALSE
+cancion,G01-P07,Llegará,Myke Towers,instrumentalidad,6.61e-4,TRUE,FALSE
+cancion,G01-P09,Por Amar A Ciegas,Arcángel,instrumentalidad,7.18e-4,TRUE,FALSE
+cancion,G01-P14,Si antes te hubiera conocido,Karol G,instrumentalidad,5.94e-4,TRUE,FALSE
+cancion,G01-P15,aun estás en mis sueños,rata blanca,instrumentalidad,8.22e-4,TRUE,FALSE
+cancion,G01-P19,Si Antes Te Hubiera Conocido,KAROL G,instrumentalidad,5.94e-4,TRUE,FALSE
+cancion,G01-P23,Llegará,Myke Towers,instrumentalidad,6.61e-4,TRUE,FALSE
+cancion,G01-P24,Señal De Vida,"Dalmata, Ñejo",instrumentalidad,7.88e-4,TRUE,FALSE
+cancion,G01-P30,1:30,Mon Laferte,instrumentalidad,8.28e-4,TRUE,FALSE
+cancion,G01-P01,Say Yes,"Buhodermia 夜, Al Baro, A. Cheeze",locucion,0.408,TRUE,TRUE
+cancion,G01-P01,Ba Ba Bad Remix,"Kybba, Sean Paul, Ryan Castro, Busy Signal",locucion,0.468,TRUE,TRUE
+cancion,G01-P01,El Malo de la Película,"Alcolirykoz, Polimnia",locucion,0.36,TRUE,TRUE
+cancion,G01-P01,Benihana,"Doble Porcion, Métricas Frías, Mañas Ru-Fino",locucion,0.365,TRUE,TRUE
+cancion,G01-P01,Parte & Choke (with Ryan Castro) - Remix,"Jombriel, Ryan Castro, Alex Krack",locucion,0.44,TRUE,TRUE
+cancion,G01-P01,Tu No Vive Asi (feat. Mambo Kingz & DJ Luian),"Arcángel, Bad Bunny, Mambo Kingz, DJ Luian",locucion,0.361,TRUE,TRUE
+cancion,G01-P04,Rumores,Jhoan Sebastián,locucion,0.42,TRUE,TRUE
+cancion,G01-P04,Fresas salvajes,Camilo sexto,locucion,0.343,TRUE,TRUE
+cancion,G01-P05,Cliffs of Gallipoli,Eric Johnson,locucion,0.498,TRUE,TRUE
+cancion,G01-P06,dembowpopsexyTROPICAL,Feid,locucion,0.44,TRUE,TRUE
+cancion,G01-P06,FKU,Feid,locucion,0.449,TRUE,TRUE
+cancion,G01-P06,Con Tu Body,Feid,locucion,0.407,TRUE,TRUE
+cancion,G01-P07,Quién es Dei V?,Dei V,locucion,0.344,TRUE,TRUE
+cancion,G01-P07,BURBERRY,"Myke Towers, Ñengo Flow",locucion,0.433,TRUE,TRUE
+cancion,G01-P07,Especial,Eladio Carrion,locucion,0.404,TRUE,TRUE
+cancion,G01-P07,Ganga - Young Kingz Version,Myke Towers,locucion,0.553,TRUE,TRUE
+cancion,G01-P07,Adan y Eva,Paulo Londra,locucion,0.336,TRUE,TRUE
+cancion,G01-P07,A2P,"Blessd, Pirlo, YOVNGCHIMI, Neutro Shorty, NLE Choppa, Foreign Teck",locucion,0.345,TRUE,TRUE
+cancion,G01-P08,Chipi-Chipi,"Victor Pineiro, Los Melódicos",locucion,0.395,TRUE,TRUE
+cancion,G01-P09,Vacile,Yan Block,locucion,0.421,TRUE,TRUE
+cancion,G01-P09,Que Sensación - Remix,"Jezzy, Arcángel",locucion,0.387,TRUE,TRUE
+cancion,G01-P09,Andrea,"Bad Bunny, Buscabulla",locucion,0.375,TRUE,TRUE
+cancion,G01-P10,El Demonio De La Tinta,"Kendo Kaponi, Arcángel",locucion,0.365,TRUE,TRUE
+cancion,G01-P12,Talkin’ 2 Myself,"Eminem, Kobe Honeycutt",locucion,0.415,TRUE,TRUE
+cancion,G01-P12,Evil Twin,Eminem,locucion,0.361,TRUE,TRUE
+cancion,G01-P13,Mambo No. 5 (a Little Bit of...),Lou Bega,locucion,0.408,TRUE,TRUE
+cancion,G01-P14,Gnarly,Katseye,locucion,0.373,TRUE,TRUE
+cancion,G01-P18,KÁRMIKA,"KAROL G, Bad Gyal, Sean Paul",locucion,0.386,TRUE,TRUE
+cancion,G01-P18,CANCIÓN CON YANDEL,"Yandel, Bad Bunny",locucion,0.402,TRUE,TRUE
+cancion,G01-P19,Youngblood,5 Seconds of Summer,locucion,0.463,TRUE,TRUE
+cancion,G01-P23,DIOMEDEZ,"Blessd, GeezyDee",locucion,0.392,TRUE,TRUE
+cancion,G01-P23,Ninfomana,"El Apostol, Jossimar, Don Kolo",locucion,0.431,TRUE,TRUE
+cancion,G01-P23,Cafuné,Micro TDH,locucion,0.482,TRUE,TRUE
+cancion,G01-P26,Hello,Adelle,locucion,0.343,TRUE,TRUE
+cancion,G01-P27,Doomsday,"MF DOOM, Pebbles The Invisible Girl",locucion,0.334,TRUE,TRUE
+cancion,G01-P27,r - Cali,A$AP Rocky,locucion,0.354,TRUE,TRUE
+cancion,G01-P27,Saliva,"Viktor Vaughn, MF DOOM",locucion,0.512,TRUE,TRUE
+cancion,G01-P29,No More Dream,BTS,locucion,0.47,TRUE,TRUE
+cancion,G01-P01,Eso Está Muy Jazzudo,Oblivion's Mighty Trash,locucion,0.319,TRUE,FALSE
+cancion,G01-P01,DÓNDE,"Kapo, Ryan Castro",locucion,0.236,TRUE,FALSE
+cancion,G01-P01,Adentro,Calle 13,locucion,0.26,TRUE,FALSE
+cancion,G01-P01,LVCC,Myke Towers,locucion,0.245,TRUE,FALSE
+cancion,G01-P04,Savre olvidar,TNT van,locucion,0.291,TRUE,FALSE
+cancion,G01-P04,Avarajame la bañera,iría culiaqui and Valderrama,locucion,0.239,TRUE,FALSE
+cancion,G01-P05,Crossing Field,LiSA,locucion,0.282,TRUE,FALSE
+cancion,G01-P06,440,Myke Towers,locucion,0.308,TRUE,FALSE
+cancion,G01-P06,FRESH KERIAS,"Feid, Maluma, Sky Rompiendo",locucion,0.296,TRUE,FALSE
+cancion,G01-P07,Jóvenes Millonarios,"Eladio Carrion, Myke Towers",locucion,0.223,TRUE,FALSE
+cancion,G01-P07,Paz Mental,Eladio Carrion,locucion,0.323,TRUE,FALSE
+cancion,G01-P07,Kemba Walker,"Eladio Carrion, Bad Bunny",locucion,0.272,TRUE,FALSE
+cancion,G01-P07,Hey Lil Mama,"Eladio Carrion, Rauw Alejandro",locucion,0.255,TRUE,FALSE
+cancion,G01-P07,Todos Mienten,"Soley, Esteban Rojas, Reboll333, Los Rogelios, ElMalaFama, DFZM, Robin Rouse",locucion,0.248,TRUE,FALSE
+cancion,G01-P07,3:33,"Soley, Reboll333",locucion,0.282,TRUE,FALSE
+cancion,G01-P08,Between The Streets,Cali Life Style,locucion,0.297,TRUE,FALSE
+cancion,G01-P08,Receso Solo 1,"Doble Porcion, Crudo Means Raw, Mañas Ru-Fino, Métricas Frías",locucion,0.253,TRUE,FALSE
+cancion,G01-P09,Pa Ti,"Bad Bunny, Bryant Myers",locucion,0.232,TRUE,FALSE
+cancion,G01-P09,My Space,"Don Omar, Wisin & Yandel",locucion,0.293,TRUE,FALSE
+cancion,G01-P10,El Duro,"Don Omar, Kendo Kapponi",locucion,0.223,TRUE,FALSE
+cancion,G01-P10,Mujeres In The Club,"Wisin & Yandel, 50 Cent",locucion,0.239,TRUE,FALSE
+cancion,G01-P10,Otra Noche en Miami,Bad Bunny,locucion,0.286,TRUE,FALSE
+cancion,G01-P10,Repent,Shaggy,locucion,0.284,TRUE,FALSE
+cancion,G01-P10,Ojos Que No Ven,Alexis y Fido,locucion,0.246,TRUE,FALSE
+cancion,G01-P10,Give It up to Me,Sean Paul,locucion,0.314,TRUE,FALSE
+cancion,G01-P12,Rhyme Or Reason,Eminem,locucion,0.244,TRUE,FALSE
+cancion,G01-P12,Not Afraid,Eminem,locucion,0.264,TRUE,FALSE
+cancion,G01-P12,Berzerk,Eminem,locucion,0.332,TRUE,FALSE
+cancion,G01-P12,Desperation,"Eminem, Jamie N Commons",locucion,0.248,TRUE,FALSE
+cancion,G01-P12,The Way I Am,Eminem,locucion,0.265,TRUE,FALSE
+cancion,G01-P12,Face In The Dark,"City Wolf, Panther",locucion,0.324,TRUE,FALSE
+cancion,G01-P13,Billionaire (feat. Bruno Mars),"Travie McCoy, Bruno Mars",locucion,0.258,TRUE,FALSE
+cancion,G01-P14,Imelda se rebeló,John Jairo Pérez,locucion,0.265,TRUE,FALSE
+cancion,G01-P14,Agua,Tainy,locucion,0.266,TRUE,FALSE
+cancion,G01-P15,Nana cruel,Extremoduro,locucion,0.28,TRUE,FALSE
+cancion,G01-P15,sales,Chinese new year,locucion,0.253,TRUE,FALSE
+cancion,G01-P16,DVD,Karol g,locucion,0.263,TRUE,FALSE
+cancion,G01-P16,Amor genuino,zyon y lennon,locucion,0.323,TRUE,FALSE
+cancion,G01-P18,Un Rodeoooo,Rels B,locucion,0.301,TRUE,FALSE
+cancion,G01-P18,QLONA,"KAROL G, Peso Pluma",locucion,0.293,TRUE,FALSE
+cancion,G01-P18,Danza Kuduro,"Don Omar, Lucenzo",locucion,0.279,TRUE,FALSE
+cancion,G01-P18,En Su Nota,"Don Omar, Mackie Ranks",locucion,0.272,TRUE,FALSE
+cancion,G01-P18,¿Cual Es Tu Plan?,"Bad Bunny, Ñejo, Pj Sin Suela, DJ Nelson",locucion,0.297,TRUE,FALSE
+cancion,G01-P18,Sobrio,Maluma,locucion,0.223,TRUE,FALSE
+cancion,G01-P18,QUE PRETENDES,"J Balvin, Bad Bunny",locucion,0.254,TRUE,FALSE
+cancion,G01-P20,Sigo Siendo el Papá,Silvestre Dangond,locucion,0.318,TRUE,FALSE
+cancion,G01-P23,"0 Sentimientos (Remix) [feat. Baby Rasta, Darkiel, Messiah & Lyan]","Boy Wonder CF, Jon Z, Noriel, Baby Rasta, Darkiel, Messiah, LYAN, High Quality",locucion,0.259,TRUE,FALSE
+cancion,G01-P23,Calor,Rayo & Toby,locucion,0.319,TRUE,FALSE
+cancion,G01-P23,Me Contagie,"Anuel AA, Kendo Kaponi",locucion,0.26,TRUE,FALSE
+cancion,G01-P23,VAN CLEEF (feat. Pirlo),"Myke Towers, Pirlo",locucion,0.319,TRUE,FALSE
+cancion,G01-P23,POLOS OPUESTOS,Kris R.,locucion,0.263,TRUE,FALSE
+cancion,G01-P23,"Ella Y Yo (feat. Farruko, Ozuna, Arcangel, Anuel AA, Bryant Myers, Kevin Roldan, Ñengo Flow, Alexis La Bestia & Ñejo) - Remix","Pepe Quintana, Alexis La Bestia, Anuel AA, Arcángel, Bryant Myers, Farruko, KEVIN ROLDAN, Ozuna, Ñejo, Ñengo Flow",locucion,0.326,TRUE,FALSE
+cancion,G01-P25,I'm Not A Vampire,Falling In Reverse,locucion,0.28,TRUE,FALSE
+cancion,G01-P27,"Something to Rap About (feat. Tyler, The Creator)","Freddie Gibbs, The Alchemist, Tyler, The Creator",locucion,0.255,TRUE,FALSE
+cancion,G01-P27,ALICE.,jev.,locucion,0.331,TRUE,FALSE
+cancion,G01-P27,Backyard,Travis Scott,locucion,0.243,TRUE,FALSE
+cancion,G01-P27,Trust Issues,Drake,locucion,0.274,TRUE,FALSE
+cancion,G01-P27,Over,Drake,locucion,0.279,TRUE,FALSE
+cancion,G01-P28,Sigo Siendo el Papá,Silvestre Dangond,locucion,0.318,TRUE,FALSE
+cancion,G01-P29,Billyeoon Goyangi (Do the Dance),ILLIT,locucion,0.244,TRUE,FALSE
+cancion,G01-P05,Asturias (Leyenda),Isaac Albéniz,sonoridad,-26.23,TRUE,TRUE
+cancion,G01-P05,Clair de Lune,Claude Debussy,sonoridad,-31.646,TRUE,TRUE
+cancion,G01-P05,Asturias / Capricho Árabe,Francisco Tárrega,sonoridad,-30.166,TRUE,TRUE
+cancion,G01-P13,She's Out of My Life,Michael Jackson,sonoridad,-23.92,TRUE,TRUE
+cancion,G01-P16,Baile inolvidable,bad Buny,sonoridad,-46.113,TRUE,TRUE
+cancion,G01-P19,Wicked Game,Chris Isaak,sonoridad,-18.09,TRUE,TRUE
+cancion,G01-P02,Y Te Vas,Diveana,sonoridad,-15.419,TRUE,FALSE
+cancion,G01-P02,Desde Que Te Fuiste,Daiquiri,sonoridad,-14.086,TRUE,FALSE
+cancion,G01-P02,Compréndeme,Los Hermanos Rosario,sonoridad,-14.022,TRUE,FALSE
+cancion,G01-P03,la noche de tu boda,rudy marquez,sonoridad,-16.9,TRUE,FALSE
+cancion,G01-P04,Savre olvidar,TNT van,sonoridad,-12.97,TRUE,FALSE
+cancion,G01-P04,Me cuesta tanto olvidarte,mekano,sonoridad,-13.467,TRUE,FALSE
+cancion,G01-P05,Canon in D,Johann Pachelbel,sonoridad,-16.647,TRUE,FALSE
+cancion,G01-P05,Para Elisa,Ludwig van Beethoven,sonoridad,-16.02,TRUE,FALSE
+cancion,G01-P05,Hungarian Rhapsody No. 2,Franz Liszt,sonoridad,-15.347,TRUE,FALSE
+cancion,G01-P06,Peak,Drake,sonoridad,-13.539,TRUE,FALSE
+cancion,G01-P06,+1,rusowsky,sonoridad,-15.217,TRUE,FALSE
+cancion,G01-P07,Otra Mujer,"Ñengo Flow, Bryant Myers",sonoridad,-14.079,TRUE,FALSE
+cancion,G01-P08,Receso Solo 1,"Doble Porcion, Crudo Means Raw, Mañas Ru-Fino, Métricas Frías",sonoridad,-15.14,TRUE,FALSE
+cancion,G01-P09,Vacile,Yan Block,sonoridad,-14.178,TRUE,FALSE
+cancion,G01-P10,Goodbye,"Apparat, Soap&Skin",sonoridad,-14.015,TRUE,FALSE
+cancion,G01-P13,Don't Dream It's Over,Crowded House,sonoridad,-17.227,TRUE,FALSE
+cancion,G01-P13,Human Nature,Michael Jackson,sonoridad,-14.348,TRUE,FALSE
+cancion,G01-P13,"Holding Out for a Hero - From ""Footloose"" Soundtrack",Bonnie Tyler,sonoridad,-15.289,TRUE,FALSE
+cancion,G01-P13,Escape (The Pina Colada Song),Rupert Holmes,sonoridad,-13.668,TRUE,FALSE
+cancion,G01-P15,"Adiós abanico, que llegó el aire",Extremoduro,sonoridad,-14.492,TRUE,FALSE
+cancion,G01-P15,ya no sos igual,2 minutos,sonoridad,-13.073,TRUE,FALSE
+cancion,G01-P19,Maneater,Daryl Hall & John Oates,sonoridad,-13.083,TRUE,FALSE
+cancion,G01-P19,Brillas,León Larregui,sonoridad,-12.963,TRUE,FALSE
+cancion,G01-P25,Nobody's Fool,Cinderella,sonoridad,-13.615,TRUE,FALSE
+cancion,G01-P26,Es por tí,Complices,sonoridad,-15.266,TRUE,FALSE
+cancion,G01-P26,Human Nature,Michael Jackson,sonoridad,-14.348,TRUE,FALSE
+cancion,G01-P26,Culpable o no,Luis Miguel,sonoridad,-14.238,TRUE,FALSE
+cancion,G01-P30,My One And Only Love (feat. Natália Lafourcade & Silvana Estrada),"Mon Laferte, Natalia Lafourcade, Silvana Estrada",sonoridad,-13.929,TRUE,FALSE
+cancion,G01-P30,1:30,Mon Laferte,sonoridad,-13.603,TRUE,FALSE
+cancion,G01-P30,Mi Hombre,Mon Laferte,sonoridad,-15.323,TRUE,FALSE
+cancion,G01-P32,Mi morena,hermanos lebrón,sonoridad,-13.031,TRUE,FALSE
+cancion,G01-P02,Lluvia Con Nieve,Cali Flow Latino,tempo,204.579,TRUE,FALSE
+cancion,G01-P27,Lord Pretty Flacko Jodye 2 (LPFJ2),A$AP Rocky,tempo,207.982,TRUE,FALSE
+cancion,G01-P30,Si Tú Me Quisieras,Mon Laferte,tempo,209.795,TRUE,FALSE
+cancion,G01-P02,No Me Importa el Dinero (feat. Julieta Venegas) - Vivo en el Palacio de los Deportes,"Los Auténticos Decadentes, Julieta Venegas",vivacidad,0.774,TRUE,TRUE
+cancion,G01-P04,Avarajame la bañera,iría culiaqui and Valderrama,vivacidad,0.776,TRUE,TRUE
+cancion,G01-P05,Cliffs of Gallipoli,Eric Johnson,vivacidad,0.654,TRUE,TRUE
+cancion,G01-P05,Hungarian Rhapsody No. 2,Franz Liszt,vivacidad,0.784,TRUE,TRUE
+cancion,G01-P07,Quién es Dei V?,Dei V,vivacidad,0.666,TRUE,TRUE
+cancion,G01-P09,Camuflaje (Remix),"Alexis y Fido, Arcángel, De La Ghetto",vivacidad,0.697,TRUE,TRUE
+cancion,G01-P09,COSITAS,"Kris R., Blessd",vivacidad,0.672,TRUE,TRUE
+cancion,G01-P09,Me Prefieres A Mi,Arcángel,vivacidad,0.913,TRUE,TRUE
+cancion,G01-P12,Wretches and Kings,Linkin Park,vivacidad,0.803,TRUE,TRUE
+cancion,G01-P18,"Chora, Me Liga - Ao Vivo",João Bosco & Vinícius,vivacidad,0.831,TRUE,TRUE
+cancion,G01-P19,Labios Rotos - En Vivo Desde México / 2010,Zoé,vivacidad,0.708,TRUE,TRUE
+cancion,G01-P20,Cleopatra (Como Ana Y Kc),SnippeCT,vivacidad,0.66,TRUE,TRUE
+cancion,G01-P23,COSITAS,"Kris R., Blessd",vivacidad,0.672,TRUE,TRUE
+cancion,G01-P24,Sígueme Y Te Sigo,Daddy Yankee,vivacidad,0.756,TRUE,TRUE
+cancion,G01-P24,Pump It,Black Eyed Peas,vivacidad,0.752,TRUE,TRUE
+cancion,G01-P25,XQ ERES ASÍ,"Alvaro Diaz, NATHY PELUSO",vivacidad,0.724,TRUE,TRUE
+cancion,G01-P26,Vivir lo nuestro,Marc Anthony,vivacidad,0.904,TRUE,TRUE
+cancion,G01-P26,Mentira,La ley,vivacidad,0.7,TRUE,TRUE
+cancion,G01-P26,Always remember us this way,Lady Gaga,vivacidad,0.764,TRUE,TRUE
+cancion,G01-P28,Cleopatra (Como Ana Y Kc),SnippeCT,vivacidad,0.66,TRUE,TRUE
+cancion,G01-P30,Always Remember Us This Way,Lady Gaga,vivacidad,0.764,TRUE,TRUE
+cancion,G01-P32,Cuerpo de guitarra,gabino pampimi,vivacidad,0.709,TRUE,TRUE
+cancion,G01-P01,Tu No Vive Asi (feat. Mambo Kingz & DJ Luian),"Arcángel, Bad Bunny, Mambo Kingz, DJ Luian",vivacidad,0.611,TRUE,FALSE
+cancion,G01-P01,MONACO,Bad Bunny,vivacidad,0.58,TRUE,FALSE
+cancion,G01-P01,Que Es Ser,Cejaz Negraz,vivacidad,0.46,TRUE,FALSE
+cancion,G01-P04,Rumores,Jhoan Sebastián,vivacidad,0.538,TRUE,FALSE
+cancion,G01-P05,Numb,Linkin Park,vivacidad,0.484,TRUE,FALSE
+cancion,G01-P07,CONDENADO AL EXITO II,Blessd,vivacidad,0.629,TRUE,FALSE
+cancion,G01-P09,La Ocasión,"DJ Luian, Mambo Kingz, De La Ghetto, Arcángel, Ozuna, Anuel AA",vivacidad,0.477,TRUE,FALSE
+cancion,G01-P12,All for Nothing (feat. Page Hamilton),"Linkin Park, Page Hamilton",vivacidad,0.459,TRUE,FALSE
+cancion,G01-P12,Die Trying,Art Of Dying,vivacidad,0.576,TRUE,FALSE
+cancion,G01-P12,Talkin’ 2 Myself,"Eminem, Kobe Honeycutt",vivacidad,0.5,TRUE,FALSE
+cancion,G01-P12,Made For This,City Wolf,vivacidad,0.438,TRUE,FALSE
+cancion,G01-P13,...Baby One More Time,Britney Spears,vivacidad,0.443,TRUE,FALSE
+cancion,G01-P15,Segundo movimiento: Lo de fuera,Extremoduro,vivacidad,0.53,TRUE,FALSE
+cancion,G01-P15,Tercer movimiento: Lo de dentro,Extremoduro,vivacidad,0.604,TRUE,FALSE
+cancion,G01-P15,ya no sos igual,2 minutos,vivacidad,0.49,TRUE,FALSE
+cancion,G01-P17,Time of dying,Three days Grace,vivacidad,0.52,TRUE,FALSE
+cancion,G01-P18,Me Niego (feat. Ozuna & Wisin),"Reik, Ozuna, Wisin",vivacidad,0.64,TRUE,FALSE
+cancion,G01-P18,Agosto,Bad Bunny,vivacidad,0.492,TRUE,FALSE
+cancion,G01-P18,Enséñame a Bailar,Bad Bunny,vivacidad,0.467,TRUE,FALSE
+cancion,G01-P19,i'm yours sped up,Isabel LaRosa,vivacidad,0.555,TRUE,FALSE
+cancion,G01-P20,Mala Mujer,Paola Jara,vivacidad,0.462,TRUE,FALSE
+cancion,G01-P23,"Un Polvo (feat. Bad Bunny, Arcángel, Ñengo Flow & De La Ghetto)","Maluma, Bad Bunny, Arcángel, Ñengo Flow, De La Ghetto",vivacidad,0.636,TRUE,FALSE
+cancion,G01-P23,La Ocasión,"DJ Luian, Mambo Kingz, De La Ghetto, Arcángel, Ozuna, Anuel AA",vivacidad,0.477,TRUE,FALSE
+cancion,G01-P24,Señal De Vida,"Dalmata, Ñejo",vivacidad,0.587,TRUE,FALSE
+cancion,G01-P24,Je ne parle pas français,Namika,vivacidad,0.503,TRUE,FALSE
+cancion,G01-P24,We'll Be Coming Back (feat. Example),"Calvin Harris, Example",vivacidad,0.598,TRUE,FALSE
+cancion,G01-P25,Live Wire,Mötley Crüe,vivacidad,0.565,TRUE,FALSE
+cancion,G01-P26,Hello,Adelle,vivacidad,0.584,TRUE,FALSE
+cancion,G01-P27,PINK FLOYD,"Yung Beef, Cookin Soul, Pablo Chill-E",vivacidad,0.54,TRUE,FALSE
+cancion,G01-P27,r - Cali,A$AP Rocky,vivacidad,0.564,TRUE,FALSE
+cancion,G01-P28,Mala Mujer,Paola Jara,vivacidad,0.462,TRUE,FALSE
+persona,G01-P05,NA,NA,bailabilidad,0.45954545454545453,TRUE,FALSE
+persona,G01-P15,NA,NA,bailabilidad,0.4905925925925926,TRUE,FALSE
+persona,G01-P17,NA,NA,bailabilidad,0.49692857142857144,TRUE,FALSE
+persona,G01-P12,NA,NA,energia,0.8858125,TRUE,FALSE
+persona,G01-P30,NA,NA,energia,0.48212,TRUE,FALSE
+persona,G01-P05,NA,NA,instrumentalidad,0.2567992177272727,TRUE,TRUE
+persona,G01-P22,NA,NA,instrumentalidad,0.6599909090909091,TRUE,TRUE
+persona,G01-P05,NA,NA,sonoridad,-10.579318181818183,TRUE,FALSE

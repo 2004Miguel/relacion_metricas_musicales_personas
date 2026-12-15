@@ -32,7 +32,6 @@ Rscript scripts/reproducir_offline.R
 
 El script valida las instantáneas locales y luego reconstruye la limpieza socioeconómica, las métricas musicales, las uniones y la clasificación de idioma. Las respuestas externas necesarias ya están guardadas en `datos/raw/`; si falta una, el proceso se detiene indicando el archivo faltante en vez de intentar conectarse. `scripts/canciones_playlist.R` y `scripts/canciones_manuales.R` validan las instantáneas existentes; no vuelven a obtener canciones ni IDs.
 
-<<<<<<< HEAD
 ## Cómo reproducir
 Para construir el Excel de canciones, ejecutar los scripts en el orden descrito arriba, empezando por `scripts/canciones_playlist.R`; el archivo de entrada de la encuesta es `datos/respuestas_encuestas_musical2.xlsx`. La limpieza de datos socioeconómicos es un flujo separado y se realiza con `scripts/01_socio_limpieza.R`.
 

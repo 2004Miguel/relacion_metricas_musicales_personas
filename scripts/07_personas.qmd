@@ -1,0 +1,564 @@
+---
+title: "Tabla por persona, variabilidad y calidad de los datos"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Configuración
+
+```{r}
+#| label: config
+library(tidyverse)
+library(readxl)
+library(here)
+
+set.seed(2026)
+
+rasgos <- c("acustica", "bailabilidad", "energia", "instrumentalidad",
+            "vivacidad", "sonoridad", "locucion", "tempo", "valencia")
+anio_ref <- 2026
+k_rarefaccion <- 30
+n_boot <- 1000
+
+# ----------------------------------------------------------------------
+# DECISIONES DEL GRUPO (cambiar aquí y volver a correr todo)
+# ----------------------------------------------------------------------
+# Personas que no entran al análisis (no tienen canciones).
+excluir_personas <- c("G01-P11", "G01-P21", "G01-P31")
+# TRUE quita a quienes entregaron una lista oficial de Spotify (G01-P20 y
+# G01-P28 tienen la misma lista generada por Spotify, no una lista personal).
+excluir_listas_oficiales <- FALSE
+# ----------------------------------------------------------------------
+
+dir.create(here("docs", "figuras"), recursive = TRUE, showWarnings = FALSE)
+```
+
+## Datos
+
+```{r}
+#| label: datos
+canciones <- read_excel(here("datos", "canciones_final.xlsx"))
+
+stopifnot("Falta la columna es_ingles en canciones_final.xlsx" =
+            "es_ingles" %in% names(canciones))
+
+canciones <- canciones |>
+  filter(!cod_persona %in% excluir_personas) |>
+  mutate(
+    artista_principal = str_trim(str_split_i(artista, ",", 1)),
+    antiguedad = anio_ref - as.integer(str_sub(fecha_lanzamiento, 1, 4)),
+    # Idioma: columna es_ingles (Sí / No)
+    ingles = case_when(
+      str_detect(str_to_lower(str_squish(es_ingles)), "^s") ~ 1,  # Sí / Si
+      str_detect(str_to_lower(str_squish(es_ingles)), "^n") ~ 0,  # No
+      .default = NA_real_
+    )
+  )
+
+origen <- read_excel(
+  here("datos", "canciones_encuestados_spotify_completo2.xlsx"),
+  sheet = "auditoria"
+) |>
+  transmute(
+    cod_persona,
+    origen = if_else(is.na(playlist_id), "declarada", "spotify"),
+    lista_oficial = replace_na(str_starts(playlist_id, "37i9dQZ"), FALSE)
+  ) |>
+  filter(!cod_persona %in% excluir_personas)
+
+if (excluir_listas_oficiales) {
+  oficiales <- origen$cod_persona[origen$lista_oficial]
+  message("Se excluyen las listas oficiales: ", str_c(oficiales, collapse = ", "))
+  canciones <- filter(canciones, !cod_persona %in% oficiales)
+  origen <- filter(origen, !cod_persona %in% oficiales)
+}
+```
+
+## Tabla por persona
+
+```{r}
+#| label: personas
+asimetria <- function(x) mean((x - mean(x))^3) / mean((x - mean(x))^2)^1.5
+curtosis <- function(x) mean((x - mean(x))^4) / mean((x - mean(x))^2)^2 - 3
+
+# Promedia el índice de Shannon sobre submuestras de k canciones; cada género
+# etiquetado cuenta una vez por canción
+shannon_rarefaccion <- function(generos, k = k_rarefaccion, B = 500) {
+  if (length(generos) < k) return(NA_real_)
+  etiquetas <- str_split(generos, ", ")
+  mean(replicate(B, {
+    tags <- unlist(etiquetas[sample.int(length(etiquetas), k)])
+    tags <- tags[!is.na(tags)]
+    if (length(tags) == 0) return(NA_real_)
+    p <- as.numeric(table(tags)) / length(tags)
+    -sum(p * log(p))
+  }), na.rm = TRUE)
+}
+
+personas <- canciones |>
+  group_by(cod_persona) |>
+  summarise(
+    n_canciones = n(),
+    n_canciones_con_audio = sum(!is.na(valencia)),
+    across(
+      all_of(rasgos),
+      list(media = \(x) mean(x, na.rm = TRUE),
+           mediana = \(x) median(x, na.rm = TRUE),
+           de = \(x) sd(x, na.rm = TRUE),
+           riq = \(x) IQR(x, na.rm = TRUE)),
+      .names = "{.col}_{.fn}"
+    ),
+    popularidad_media = mean(ranking_popularidad, na.rm = TRUE),
+    antiguedad_media = mean(antiguedad, na.rm = TRUE),
+    prop_explicita = mean(contenido_explicito, na.rm = TRUE),
+    n_canciones_con_idioma = sum(!is.na(ingles)),
+    prop_ingles = mean(ingles, na.rm = TRUE),
+    n_artistas = n_distinct(artista_principal),
+    shannon_30 = shannon_rarefaccion(generos),
+    .groups = "drop"
+  ) |>
+  left_join(origen, by = "cod_persona") |>
+  relocate(origen, lista_oficial, .after = cod_persona)
+
+write_csv(personas, here("datos", "personas.csv"))
+```
+
+## Forma de los rasgos de audio
+
+```{r}
+#| label: forma
+largo <- canciones |>
+  select(cod_persona, posicion, all_of(rasgos)) |>
+  pivot_longer(all_of(rasgos), names_to = "rasgo", values_to = "valor") |>
+  drop_na(valor) |>
+  mutate(rasgo = factor(rasgo, levels = rasgos))
+
+forma <- largo |>
+  group_by(rasgo) |>
+  summarise(
+    n = n(),
+    media = mean(valor),
+    mediana = median(valor),
+    de = sd(valor),
+    q1 = quantile(valor, .25),
+    q3 = quantile(valor, .75),
+    minimo = min(valor),
+    maximo = max(valor),
+    asimetria = asimetria(valor),
+    curtosis = curtosis(valor)
+  )
+
+write_csv(forma, here("docs", "forma_rasgos.csv"))
+print(forma, width = Inf)
+
+p_distribucion <- ggplot(largo, aes(valor)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "grey75", colour = "white") +
+  geom_density(linewidth = .7) +
+  facet_wrap(~rasgo, scales = "free", ncol = 3) +
+  labs(x = NULL, y = "densidad") +
+  theme_minimal()
+
+p_caja <- ggplot(largo, aes(valor, y = 1)) +
+  geom_boxplot(orientation = "y", fill = "grey85", outlier.size = .8) +
+  facet_wrap(~rasgo, scales = "free_x", ncol = 3) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal() +
+  theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank())
+
+ggsave(here("docs", "figuras", "rasgos_distribucion.png"), p_distribucion, width = 9, height = 7, bg = "white")
+ggsave(here("docs", "figuras", "rasgos_caja.png"), p_caja, width = 9, height = 6, bg = "white")
+
+p_distribucion
+p_caja
+```
+
+## Variabilidad dentro y entre personas (ICC)
+
+```{r}
+#| label: icc
+icc_anova <- function(valor, grupo) {
+  d <- tibble(valor, grupo) |> drop_na() |> add_count(grupo) |> filter(n >= 2)
+  N <- nrow(d)
+  a <- n_distinct(d$grupo)
+  por_grupo <- d |> group_by(grupo) |> summarise(n = n(), m = mean(valor), ss = sum((valor - m)^2))
+  msb <- sum(por_grupo$n * (por_grupo$m - mean(d$valor))^2) / (a - 1)
+  msw <- sum(por_grupo$ss) / (N - a)
+  n0 <- (N - sum(por_grupo$n^2) / N) / (a - 1)
+  (msb - msw) / (msb + (n0 - 1) * msw)
+}
+
+spearman_brown <- function(icc, k) {
+  icc <- pmax(icc, 0)
+  k * icc / (1 + (k - 1) * icc)
+}
+
+icc_rasgos <- function(d, grupo = "cod_persona") {
+  d |>
+    group_by(rasgo) |>
+    summarise(icc = icc_anova(valor, .data[[grupo]]), .groups = "drop")
+}
+
+por_persona <- split(largo, largo$cod_persona)
+
+icc_boot <- map(seq_len(n_boot), \(b) {
+  muestra <- bind_rows(por_persona[sample(length(por_persona), replace = TRUE)], .id = "replica")
+  icc_rasgos(muestra, "replica")
+}) |>
+  bind_rows() |>
+  group_by(rasgo) |>
+  summarise(icc_inf = quantile(icc, .025, na.rm = TRUE),
+            icc_sup = quantile(icc, .975, na.rm = TRUE))
+
+de_intra_inter <- map_dfr(rasgos, \(r) {
+  p <- personas |> filter(n_canciones_con_audio >= 2)
+  tibble(rasgo = r,
+         de_intra = mean(p[[paste0(r, "_de")]], na.rm = TRUE),
+         de_inter = sd(p[[paste0(r, "_media")]], na.rm = TRUE))
+}) |>
+  mutate(rasgo = factor(rasgo, levels = rasgos), razon = de_intra / de_inter)
+
+variabilidad <- icc_rasgos(largo) |>
+  left_join(icc_boot, by = "rasgo") |>
+  left_join(de_intra_inter, by = "rasgo") |>
+  mutate(
+    fiab_30 = spearman_brown(icc, 30),
+    fiab_50 = spearman_brown(icc, 50),
+    fiab_30_inf = spearman_brown(icc_inf, 30),
+    fiab_30_sup = spearman_brown(icc_sup, 30),
+    fiab_50_inf = spearman_brown(icc_inf, 50),
+    fiab_50_sup = spearman_brown(icc_sup, 50)
+  ) |>
+  relocate(de_intra, de_inter, razon, .after = rasgo)
+
+write_csv(variabilidad, here("docs", "variabilidad_rasgos.csv"))
+print(variabilidad, width = Inf)
+
+p_fiabilidad <- variabilidad |>
+  select(rasgo, fiab_30, fiab_50) |>
+  pivot_longer(starts_with("fiab"), names_to = "k", names_prefix = "fiab_", values_to = "fiabilidad") |>
+  mutate(rasgo = fct_reorder(rasgo, fiabilidad, .fun = max)) |>
+  ggplot(aes(fiabilidad, rasgo)) +
+  geom_line(aes(group = rasgo), colour = "grey60") +
+  geom_point(aes(shape = k, colour = k), size = 3) +
+  geom_vline(xintercept = .8, linetype = "dashed", colour = "grey40") +
+  scale_x_continuous(limits = c(0, 1)) +
+  scale_colour_manual(values = c("30" = "#d95f02", "50" = "#1b9e77")) +
+  labs(x = "Fiabilidad de la media (Spearman-Brown)", y = NULL,
+       colour = "Canciones", shape = "Canciones") +
+  theme_minimal()
+
+ggsave(here("docs", "figuras", "poster_fiabilidad.png"), p_fiabilidad, width = 7, height = 4.5, bg = "white")
+
+p_fiabilidad
+```
+
+## Spotify frente a listas declaradas
+
+```{r}
+#| label: origen
+vars_origen <- c(paste0(rasgos, "_media"), "popularidad_media", "antiguedad_media",
+                 "prop_explicita", "prop_ingles", "shannon_30")
+
+comparar_origen <- function(d, base) {
+  map_dfr(vars_origen, \(v) {
+    x <- d[[v]][d$origen == "spotify"]
+    y <- d[[v]][d$origen == "declarada"]
+    x <- x[!is.na(x)]
+    y <- y[!is.na(y)]
+    w <- suppressWarnings(wilcox.test(x, y, exact = FALSE))
+    tibble(
+      base = base, variable = v,
+      n_spotify = length(x), n_declarada = length(y),
+      mediana_spotify = median(x), mediana_declarada = median(y),
+      diferencia = median(x) - median(y),
+      biserial = 2 * unname(w$statistic) / (length(x) * length(y)) - 1,
+      p = w$p.value
+    )
+  })
+}
+
+origen_tabla <- bind_rows(
+  comparar_origen(personas, "todas"),
+  comparar_origen(filter(personas, !lista_oficial | origen == "declarada"), "sin_listas_oficiales")
+)
+
+write_csv(origen_tabla, here("docs", "comparacion_origen.csv"))
+print(origen_tabla, n = Inf, width = Inf)
+
+p_origen <- personas |>
+  select(cod_persona, origen, all_of(paste0(rasgos, "_media"))) |>
+  pivot_longer(-c(cod_persona, origen), names_to = "rasgo", names_pattern = "(.*)_media") |>
+  mutate(rasgo = factor(rasgo, levels = rasgos)) |>
+  ggplot(aes(origen, value, colour = origen)) +
+  geom_boxplot(outlier.shape = NA, fill = NA) +
+  geom_jitter(width = .12, size = 1.6) +
+  facet_wrap(~rasgo, scales = "free_y", ncol = 3) +
+  scale_colour_manual(values = c(spotify = "#1b9e77", declarada = "#d95f02")) +
+  labs(x = NULL, y = "media por persona") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggsave(here("docs", "figuras", "poster_origen.png"), p_origen, width = 8, height = 7, bg = "white")
+
+p_origen
+```
+
+## Primeras 30 frente a 50 canciones
+
+```{r}
+#| label: primeras30
+medias_30_50 <- function(d, hasta) {
+  d |>
+    filter(posicion <= hasta) |>
+    group_by(cod_persona) |>
+    summarise(across(all_of(rasgos), \(x) mean(x, na.rm = TRUE)), .groups = "drop")
+}
+
+personas_50 <- personas |> filter(origen == "spotify", n_canciones >= 50) |> pull(cod_persona)
+base_30_50 <- canciones |> filter(cod_persona %in% personas_50)
+
+primeras_30 <- medias_30_50(base_30_50, 30) |>
+  pivot_longer(-cod_persona, names_to = "rasgo", values_to = "media_30")
+todas_50 <- medias_30_50(base_30_50, 50) |>
+  pivot_longer(-cod_persona, names_to = "rasgo", values_to = "media_50")
+
+primeras30_vs_50 <- inner_join(primeras_30, todas_50, by = c("cod_persona", "rasgo")) |>
+  drop_na() |>
+  mutate(rasgo = factor(rasgo, levels = rasgos)) |>
+  group_by(rasgo) |>
+  summarise(
+    n_personas = n(),
+    correlacion = cor(media_30, media_50),
+    dif_media = mean(media_30 - media_50),
+    dif_abs_media = mean(abs(media_30 - media_50)),
+    dif_abs_max = max(abs(media_30 - media_50)),
+    p_wilcoxon = suppressWarnings(wilcox.test(media_30, media_50, paired = TRUE, exact = FALSE)$p.value)
+  ) |>
+  left_join(select(de_intra_inter, rasgo, de_inter), by = "rasgo") |>
+  mutate(dif_abs_en_de_inter = dif_abs_media / de_inter) |>
+  select(-de_inter)
+
+write_csv(primeras30_vs_50, here("docs", "primeras30_vs_50.csv"))
+print(primeras30_vs_50, width = Inf)
+```
+
+## Calidad de los datos: repetidas y atípicos
+
+```{r}
+#| label: calidad
+repetidas <- canciones |>
+  group_by(id_spotify, titulo, artista) |>
+  summarise(n_personas = n_distinct(cod_persona),
+            personas = str_c(sort(unique(cod_persona)), collapse = ", "),
+            .groups = "drop") |>
+  filter(n_personas > 1) |>
+  arrange(desc(n_personas))
+
+write_csv(repetidas, here("docs", "canciones_repetidas.csv"))
+
+pares <- canciones |>
+  distinct(cod_persona, id_spotify) |>
+  inner_join(distinct(canciones, cod_persona, id_spotify), by = "id_spotify",
+             suffix = c("_a", "_b"), relationship = "many-to-many") |>
+  filter(cod_persona_a < cod_persona_b) |>
+  count(cod_persona_a, cod_persona_b, name = "canciones_compartidas") |>
+  arrange(desc(canciones_compartidas))
+
+write_csv(pares, here("docs", "solapamiento_personas.csv"))
+
+repetidas_dentro <- canciones |>
+  count(cod_persona, id_spotify) |>
+  filter(n > 1)
+
+cat("Canciones presentes en más de una persona:", nrow(repetidas), "\n")
+cat("Filas de canciones repetidas dentro de una misma persona:", nrow(repetidas_dentro), "\n")
+print(head(pares, 10))
+
+marcar_atipicos <- function(d) {
+  d |>
+    drop_na(valor) |>
+    group_by(rasgo) |>
+    mutate(
+      q1 = quantile(valor, .25),
+      q3 = quantile(valor, .75),
+      moderado = valor < q1 - 1.5 * (q3 - q1) | valor > q3 + 1.5 * (q3 - q1),
+      extremo = valor < q1 - 3 * (q3 - q1) | valor > q3 + 3 * (q3 - q1)
+    ) |>
+    ungroup() |>
+    select(-q1, -q3)
+}
+
+atipicos_canciones <- canciones |>
+  select(cod_persona, titulo, artista, all_of(rasgos)) |>
+  pivot_longer(all_of(rasgos), names_to = "rasgo", values_to = "valor") |>
+  marcar_atipicos()
+
+atipicos_personas <- personas |>
+  select(cod_persona, all_of(paste0(rasgos, "_media"))) |>
+  pivot_longer(-cod_persona, names_to = "rasgo", names_pattern = "(.*)_media", values_to = "valor") |>
+  marcar_atipicos()
+
+atipicos <- bind_rows(
+  atipicos_canciones |> filter(moderado) |> mutate(nivel = "cancion"),
+  atipicos_personas |> filter(moderado) |> mutate(nivel = "persona")
+) |>
+  relocate(nivel) |>
+  arrange(nivel, rasgo, desc(extremo))
+
+write_csv(atipicos, here("docs", "valores_atipicos.csv"))
+
+atipicos |>
+  count(nivel, rasgo, name = "moderados") |>
+  left_join(atipicos |> filter(extremo) |> count(nivel, rasgo, name = "extremos"),
+            by = c("nivel", "rasgo")) |>
+  replace_na(list(extremos = 0)) |>
+  print(n = Inf)
+
+personas |>
+  select(cod_persona, origen, lista_oficial, n_canciones, n_canciones_con_audio) |>
+  print(n = Inf)
+```
+
+## Justificación de las medidas por persona
+
+- Personas excluidas: G01-P11, G01-P21 y G01-P31 no tienen canciones, así
+  que no entran al análisis (ver excluir_personas al inicio del script).
+- Media, mediana, desviación estándar y rango intercuartílico: la media
+  resume el nivel típico de cada persona y es la medida que se compara
+  entre personas; la mediana y el RIQ son su versión robusta, útil porque
+  rasgos como instrumentalidad, locución y vivacidad son muy asimétricos y
+  tienen valores extremos (ver docs/forma_rasgos.csv).
+- Medias solo con canciones que tienen rasgos de audio (cerca del 27 % no
+  los tiene); n_canciones_con_audio indica el tamaño real de cada media.
+- Popularidad media: promedio del ranking de Deezer. Antigüedad media:
+  2026 menos el año de lanzamiento. Proporción explícita: fracción de
+  canciones con contenido explícito.
+- prop_ingles: proporción de canciones en inglés según la columna
+  es_ingles (Sí / No). n_canciones_con_idioma indica con cuántas canciones
+  se calculó.
+- Artistas distintos: cuenta el primer artista de cada canción, igual que
+  en los scripts de Deezer y MusicBrainz.
+- Índice de Shannon con rarefacción a 30 canciones: el número de géneros
+  observados crece con el tamaño de la lista (30 contra 50 canciones), así
+  que se promedian 500 submuestras de 30 canciones por persona. Cada
+  género etiquetado cuenta una vez por canción. Quien tiene menos de 30
+  canciones (G01-P22, 11) queda en NA.
+- ICC (ANOVA de un factor, grupos desbalanceados): proporción de la
+  varianza de un rasgo que se debe a diferencias entre personas. El
+  intervalo sale de un bootstrap por persona (1000 réplicas).
+- Fiabilidad de la media (Spearman-Brown): con el ICC se estima qué tan
+  confiable es la media de k canciones, con k = 30 y 50. El umbral de
+  referencia en la figura es 0.8.
+- Primeras 30 contra 50: las 30 están contenidas en las 50, así que la
+  correlación está inflada por el solapamiento; la diferencia absoluta
+  media, expresada en desviaciones entre personas, es la medida más
+  informativa.
+- Atípicos: criterio de Tukey (1.5 RIQ moderado, 3 RIQ extremo), tanto por
+  canción como por persona.
+
+## Interpretación
+
+
+### audio; si cambian las exclusiones, las cifras deben revisarse)
+
+Análisis exploratorio. No se prueba causalidad.
+
+### Forma de los rasgos (forma_rasgos.csv)
+
+- Bailabilidad y energía son moderadamente asimétricas a la izquierda
+  (−0.65 y −0.68) y se concentran en valores altos (medianas de 0.68 y
+  0.71): las listas son, en general, de música bailable y enérgica.
+- Valencia es casi simétrica y ancha (asimetría −0.24, curtosis −0.94),
+  sin un valor típico claro. Tempo tiene varias modas, alrededor de 95,
+  125 y 170 bpm.
+- Instrumentalidad (asimetría 4.2, curtosis 16.9), vivacidad y locución
+  son muy asimétricas a la derecha: la mayoría de las canciones tiene
+  valores cercanos a 0 y unas pocas son casi totalmente instrumentales, en
+  vivo o habladas. En instrumentalidad, la mediana y el Q3 son
+  prácticamente 0, así que la media (0.04) describe mal a la persona
+  típica y conviene reportar la mediana.
+- Sonoridad tiene una cola larga a la izquierda (asimetría −3.4, curtosis
+  26.1) por pocas canciones muy suaves: piezas de piano o guitarra clásica
+  de G01-P05, que llegan a −31 dB, y la canción de G01-P16, de −46 dB. Una
+  medida robusta (mediana) representa mejor a cada persona.
+
+### Variabilidad dentro y entre personas (variabilidad_rasgos.csv)
+
+- En todos los rasgos, salvo instrumentalidad, la dispersión de las
+  canciones dentro de una persona es mayor que la dispersión entre las
+  medias de las personas (razón de 1.6 a 3.7). Cada persona escucha música
+  muy variada, y las personas se parecen más entre sí de lo que varían sus
+  propias listas.
+- Por eso el ICC es bajo (0.13 a 0.22 en la mayoría de los rasgos, 0.03 en
+  vivacidad y 0.04 en tempo): una sola canción dice poco sobre quién la
+  escucha.
+- La fiabilidad de la media sí es alta porque se promedian muchas
+  canciones. Con 30 canciones es de 0.87 a 0.89 en acústica, bailabilidad,
+  energía, instrumentalidad, valencia y locución, y de 0.82 en sonoridad;
+  con 50 sube a 0.88 a 0.93. En esos rasgos la media por persona es un
+  indicador estable y 30 canciones bastan.
+- Vivacidad (0.48 con 30, 0.60 con 50) y tempo (0.56 y 0.68) no alcanzan
+  el umbral de 0.8 ni con 50 canciones. Las diferencias entre personas en
+  estos rasgos se confunden con el ruido de las canciones; cualquier
+  relación con variables socioeconómicas debe leerse con mucha cautela.
+- El intervalo de confianza de instrumentalidad es muy amplio (fiabilidad
+  de 0.41 a 0.96 con 30 canciones), porque depende de pocas canciones
+  extremas.
+
+### Spotify frente a declaradas (comparacion_origen.csv)
+
+- Los rasgos de audio son prácticamente iguales entre los dos orígenes.
+  Las diferencias aparecen en otras variables: las listas de Spotify son
+  más recientes (mediana de antigüedad media de 6.5 años contra 16.7; p =
+  0.002) y tienen más contenido explícito (21 % contra 0 %; p = 0.001).
+- Una explicación plausible es que la lista de Spotify recoge las 50
+  canciones agregadas más recientemente, mientras que quien declara 30
+  canciones nombra sus favoritas de siempre. Es una hipótesis, no algo que
+  los datos demuestren.
+- Las diferencias en instrumentalidad y sonoridad (p ≈ 0.03 y 0.045) son
+  frágiles: son 14 comparaciones sin corrección, con solo 9 personas en el
+  grupo declarado, y al quitar las listas oficiales cambian de lado del
+  umbral de 0.05 (sonoridad pasa a 0.068, locución a 0.042). Se leen como
+  pistas, no como hallazgos.
+- Quitar las dos listas oficiales (G01-P20 y G01-P28) casi no cambia los
+  resultados.
+
+### Primeras 30 frente a 50 canciones (primeras30_vs_50.csv)
+
+- La media de las primeras 30 es muy parecida a la de las 50 (correlación
+  de 0.82 a 0.98, sin diferencias sistemáticas) y la diferencia típica es
+  de 0.09 a 0.40 desviaciones entre personas. Se puede trabajar con 30
+  canciones sin perder mucho.
+- La correlación está inflada porque las 30 forman parte de las 50. Tempo
+  (0.40) y vivacidad (0.37) son los más sensibles al número de canciones,
+  en línea con su baja fiabilidad.
+
+### Calidad de los datos
+
+- G01-P20 y G01-P28 tienen exactamente la misma lista oficial de Spotify
+  (50 canciones). Es una lista generada, no personal, y duplica
+  información: conviene excluir una o ambas del análisis musical. Otras 83
+  canciones aparecen en más de una persona, pero se solapan poco (como
+  máximo 7 canciones entre G01-P09 y G01-P23).
+- Cuatro canciones están repetidas dentro de una misma lista.
+- Atípicos entre personas: G01-P22 (instrumentalidad media de 0.66, con
+  solo 11 canciones) y G01-P05 (0.26, por su música clásica) son extremos;
+  conviene reportarlos aparte o usar la mediana.
+- Shannon: la diversidad de géneros varía mucho entre personas (1.55 a
+  3.77, media de 2.75). Falta en G01-P22 y se calcula con las etiquetas
+  disponibles, y cerca del 20 % de las canciones no tiene género.
+
+### Limitaciones
+
+- Muestra pequeña y por conveniencia; los intervalos del ICC son amplios.
+- Los rasgos de audio faltan en cerca del 27 % de las canciones (en su
+  mayoría no se pudieron obtener), y quienes tienen menos datos tienen
+  medias menos fiables.
+- El análisis describe patrones y deja hipótesis para el resto del
+  trabajo; no demuestra relaciones causales.
